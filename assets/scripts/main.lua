@@ -7,7 +7,7 @@ local x, y = 0, 0 -- Length and Width
 -- 1, -1, 2, -2 etc...
 local minePercent = {.2, 0, 0, 0}
 
-function generateBoard()
+function handler.generateBoard()
     for i = 0, x do
         board[i] = {}
         for j = 0, y do
@@ -38,7 +38,29 @@ function generateBoard()
     end
 end
 
-function newDimensions(w, h)
+function handler.getMineList(w, h)
+    local temp = 0
+    local mineAmt = 0
+    for i = -1, 1 do
+        for j = -1, 1 do
+            if (w + i > 0 and h + j > 0 and w + i <= x and h + j <= y) and (board[w + i][h + j] ~= 0) then
+                mineAmt = mineAmt + 1
+                temp = temp + board[w + i][h + j]
+            end
+        end
+    end
+    return {temp, mineAmt}
+end
+
+function handler.getMapInfo(x, y)
+
+end
+
+function handler.changeDiscribution()
+
+end
+
+function handler.newDimensions(w, h)
     if w ~= 0 then
         x = w
     end
