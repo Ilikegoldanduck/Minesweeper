@@ -1,0 +1,14 @@
+name: "mainMenu"
+scale_along_z: 0
+embedded_instances {
+  id: "background"
+  data: ""
+}
+embedded_instances {
+  id: "msHandler"
+  data: "components {\n"
+  "  id: \"handler\"\n"
+  "  component: \"/assets/scripts/handler.script\"\n"
+  "}\n"
+  ""
+}

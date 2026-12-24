@@ -1,0 +1,45 @@
+go.property(x, 0)
+go.property(y, 0)
+
+go.property(mineValue, 0)
+
+local handler = require("assets.scripts.main")
+
+function init(self)
+
+end
+
+function final(self)
+	
+end
+
+function update(self, dt)
+
+end
+
+function late_update(self, dt)
+	-- This function is called at the end of update cycle but before render
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function fixed_update(self, dt)
+
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("checkMine") and not handler.getTileChecked(self.x, self.y) then
+		if main.getCurrMine(self.x, self.y) ~= 0 then
+			--post a message back to main handler to end game
+			
+		else
+			local mines = main.getMineList(self.x, self.y)
+			if mines[2] == 0 then
+				--send message back to handler to check the surrounding areas 
+			else
+				--do the animation for setting animations 
+			end
+			handler.setTileChecked(self.x, self.y)
+		end
+	end
+end

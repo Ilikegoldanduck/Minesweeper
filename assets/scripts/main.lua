@@ -11,8 +11,10 @@ local minePercent = {.2, 0, 0, 0}
 function main.generateBoard()
     for i = 0, x do
         board[i] = {}
+        boardChecked[i] = {}
         for j = 0, y do
             board[i][j] = 0
+            boardChecked[i][j] = false
         end
     end
     local area = x * y
@@ -57,14 +59,6 @@ function main.getCurrMine(w, h)
     return board[w][h]
 end
 
-function main.getFileChecked(w, h)
-    return boardChecked[w][h]
-end
-
-function main.setTileChecked(w, h)
-    boardChecked[w][h] = true
-end
-
 function main.changeDistribution(r, n, dr, dn)
     for i, v in ipairs({r, n, dr, dn}) do
         if v ~= -1 then
@@ -80,6 +74,18 @@ function main.newDimensions(w, h)
     if h ~= 0 then
         y = h
     end
+end
+
+function main.getFileChecked(w, h)
+    return boardChecked[w][h]
+end
+
+function main.setTileChecked(w, h)
+    boardChecked[w][h] = true
+end
+
+function main.getSize()
+    return {w, h}
 end
 
 return main
