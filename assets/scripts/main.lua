@@ -1,13 +1,14 @@
 local main = {}
 
 local board = {}
+local boardChecked = {}
 local x, y = 0, 0 -- Length and Width
 
 --Mine percent
 -- 1, -1, 2, -2 etc...
 local minePercent = {.2, 0, 0, 0}
 
-function handler.generateBoard()
+function main.generateBoard()
     for i = 0, x do
         board[i] = {}
         for j = 0, y do
@@ -38,7 +39,7 @@ function handler.generateBoard()
     end
 end
 
-function handler.getMineList(w, h)
+function main.getMineList(w, h)
     local temp = 0
     local mineAmt = 0
     for i = -1, 1 do
@@ -52,15 +53,27 @@ function handler.getMineList(w, h)
     return {temp, mineAmt}
 end
 
-function handler.getMapInfo(x, y)
-
+function main.getCurrMine(w, h)
+    return board[w][h]
 end
 
-function handler.changeDiscribution()
-
+function main.getFileChecked(w, h)
+    return boardChecked[w][h]
 end
 
-function handler.newDimensions(w, h)
+function main.setTileChecked(w, h)
+    boardChecked[w][h] = true
+end
+
+function main.changeDistribution(r, n, dr, dn)
+    for i, v in ipairs({r, n, dr, dn}) do
+        if v ~= -1 then
+            minePercent[i] = v
+        end
+    end
+end
+
+function main.newDimensions(w, h)
     if w ~= 0 then
         x = w
     end
