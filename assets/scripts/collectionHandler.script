@@ -1,15 +1,15 @@
 local currCollect = ""
 
 function init(self)
-	msg.post("#home", "load")
-	currCollect = "home"
+	currCollect = "game"
+	msg.post("#" .. currCollect, "load")
 end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("proxy_loaded") then
 		msg.post(sender, "enable")
 	elseif message_id == hash("proxy_unloaded") then
-
+		
 	elseif message_id == hash("load") then
 		msg.post("#" .. currCollect, "unload")
 		msg.post("#" .. message[1], "load")
