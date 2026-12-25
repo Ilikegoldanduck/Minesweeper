@@ -4,6 +4,8 @@ local board = {}
 local boardChecked = {}
 local x, y = 0, 0 -- Length and Width
 
+local mineSize = 16 --in Pixels
+
 --Mine percent
 -- 1, -1, 2, -2 etc...
 local minePercent = {.2, 0, 0, 0}
@@ -82,6 +84,14 @@ end
 
 function main.setTileChecked(w, h)
     boardChecked[w][h] = true
+end
+
+function main.setTileSize(s)
+    mineSize = s
+end
+
+function main.getTileSize()
+    return mineSize
 end
 
 function main.getSize()

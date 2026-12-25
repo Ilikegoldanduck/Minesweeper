@@ -2,7 +2,11 @@ name: "main"
 scale_along_z: 0
 embedded_instances {
   id: "go"
-  data: "embedded_components {\n"
+  data: "components {\n"
+  "  id: \"collectionHandler\"\n"
+  "  component: \"/assets/scripts/collectionHandler.script\"\n"
+  "}\n"
+  "embedded_components {\n"
   "  id: \"home\"\n"
   "  type: \"collectionproxy\"\n"
   "  data: \"collection: \\\"/assets/collections/home.collection\\\"\\n"

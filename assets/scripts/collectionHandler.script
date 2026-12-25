@@ -2,6 +2,7 @@ local currCollect = ""
 
 function init(self)
 	currCollect = "game"
+	msg.post(".", "acquire_input_focus")
 	msg.post("#" .. currCollect, "load")
 end
 
