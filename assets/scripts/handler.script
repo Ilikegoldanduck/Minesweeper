@@ -4,9 +4,9 @@ local boardTable = {}
 
 function createBoard()
 	local size = handler.getSize()
-	for i = 0, size[1] do
-		for j = 0, size[2] do
-			factory.create("#tileFact", vmath.vector3(i * handler.getTileSize(), j * handler.getTileSize(), 0), nil, {x = i, y = j}, 1 * (handler.getTileSize() / 16))
+	for i = 1, size[1] do
+		for j = 1, size[2] do
+			factory.create("#tileFact", vmath.vector3((i - .5) * handler.getTileSize(), (j - .5) * handler.getTileSize(), 0), nil, {x = i, y = j}, 1 * (handler.getTileSize() / 16))
 		end
 	end
 end

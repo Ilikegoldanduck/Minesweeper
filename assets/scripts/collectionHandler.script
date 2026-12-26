@@ -9,8 +9,7 @@ function init(self)
 		local size = handler.getSize()
 		local Tsize = handler.getTileSize()
 		pprint(vmath.vector3(size[1] / 2 * Tsize, size[2] / 2 * Tsize, 0))
-		go.set_position("/camera", vmath.vector3(size[1] / 2 * Tsize, size[2] / 2 * Tsize, 0))
-		pprint("ran")
+		go.set_position(vmath.vector3(size[1] / 2 * Tsize, size[2] / 2 * Tsize, 0), "/camera")
 	end
 end
 
