@@ -39,4 +39,8 @@ embedded_instances {
   "\"\n"
   "}\n"
   ""
+  position {
+    x: 320.0
+    y: 320.0
+  }
 }
