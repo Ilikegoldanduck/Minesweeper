@@ -141,4 +141,34 @@ function main.getSize()
     return {x, y}
 end
 
+local maxAnimFrames = 48
+
+function main.getMaxAnims()
+    return maxAnimFrames
+end
+
+function main.convert(string)
+    if string.len(string) > 3 then
+        local mod = string.sub(string, 1, -5)
+        local type = string.sub(string, -4)
+        local frame = 0
+        if mod == "regular" then
+            frame = 2
+        elseif mod == "double" then
+            frame = 3
+        elseif mod == "negative" then
+            frame = 4
+        end
+        if type == "Mine" then
+            return (frame + 3) / maxAnimFrames
+        elseif type == "Flag" then
+            return frame / maxAnimFrames
+        end
+    elseif tonumber(string) == nil then
+
+    else 
+
+    end
+end
+
 return main
