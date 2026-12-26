@@ -5,6 +5,8 @@ local boardFlagTable = {}
 
 local selectedFlag = 1
 
+--reminder to self: change this to use tilemaps instead because it's faster in the long run T^T 
+
 function createBoard()
 	handler.generateBoard()
 	local size = handler.getSize()
@@ -26,7 +28,7 @@ function endGame()
 		if i == size - 1 then
 			timer.cancel(handle)
 		end
-		go.delete(boardTable[i % #boardTable + 1][math.floor(i / #boardTable) + 1])
+		msg.post(boardTable[i % #boardTable + 1][math.floor(i / #boardTable) + 1], "kaboom")
 		i = i + 1
 	end)
 end
