@@ -4,6 +4,7 @@ local board = {}
 local boardChecked = {}
 local firstCheck = false
 local x, y = 10, 10 -- Length and Width
+local nonMines = 0
 
 local mineSize = 64 --in Pixels
 
@@ -28,6 +29,8 @@ function main.generateBoard()
     local area = x * y
     local mineAmt = {math.floor(area * minePercent[1]), math.floor(area * minePercent[2]), math.floor(area * minePercent[3]), math.floor(area * minePercent[4])}
 
+    local minesStuff = 0
+
     for i, v in ipairs(mineAmt) do
         local temp = 0
         while temp < v do
@@ -44,9 +47,12 @@ function main.generateBoard()
                     board[width][height] = -2
                 end
                 temp = temp + 1
+                minesStuff = minesStuff + 1
             end
         end
     end
+
+    nonMines = x * y - minesStuff
 end
 
 function main.removeSurrounding(w, h)
@@ -61,8 +67,6 @@ function main.removeSurrounding(w, h)
             end
         end
     end
-
-    pprint(mines)
 
     while #mines > 0 do
         local width = math.random(1, x)
@@ -87,6 +91,10 @@ function main.getMineList(w, h)
         end
     end
     return {temp, hasNegative}
+end
+
+function main.getnonMines()
+    return nonMines
 end
 
 function main.getCurrMine(w, h)

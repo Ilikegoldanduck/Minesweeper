@@ -16,6 +16,5 @@ function on_message(self, message_id, message, sender)
 		msg.post("#" .. currCollect, "unload")
 		msg.post("#" .. message[1], "load")
 		currCollect = message[1]
-
 	end
 end
