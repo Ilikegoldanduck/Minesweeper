@@ -11,10 +11,10 @@ local mineSize = 64 --in Pixels
 local minePercent = {.2, 0, 0, 0}
 
 function main.generateBoard()
-    for i = 0, x do
+    for i = 1, x do
         board[i] = {}
         boardChecked[i] = {}
-        for j = 0, y do
+        for j = 1, y do
             board[i][j] = 0
             boardChecked[i][j] = false
         end
@@ -80,8 +80,8 @@ function main.newDimensions(w, h)
     end
 end
 
-function main.getFileChecked(w, h)
-    return boardChecked[w][h]
+function main.getTileChecked(w, h)
+    return boardChecked[w][h] 
 end
 
 function main.setTileChecked(w, h)
