@@ -165,9 +165,18 @@ function main.convert(string)
             return frame / maxAnimFrames
         end
     elseif tonumber(string) == nil then
-
-    else 
-
+        local frame = tonumber(str:match("%d+"))
+        if frame == 0 then
+            return 25 / maxAnimFrames
+        else
+            return (33 + frame) / maxAnimFrames
+        end
+    else
+        if tonumber(string) >= 0 then 
+            return (tonumber(string) + 8) / maxAnimFrames
+        else
+            return (25 - tonumber(string)) / maxAnimFrames
+        end
     end
 end
 
