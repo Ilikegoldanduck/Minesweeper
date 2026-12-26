@@ -19,6 +19,19 @@ function createBoard()
 	end
 end
 
+function endGame()
+	local size = #boardTable * #boardTable[1]
+	local i = 1
+	timer.delay(.1, true, function(self, handles)
+		if i == size then
+			timer.cancel(handle)
+		end
+		pprint(math.floor(i / #boardTable[1]) + 1, i % #boardTable[1])
+		go.delete(boardTable[math.floor(i / #boardTable[1]) + 1][i % #boardTable[1]])
+		i = i + 1
+	end)
+end
+
 function init(self)
 	createBoard()
 	msg.post(".", "acquire_input_focus")
@@ -63,6 +76,8 @@ function on_message(self, message_id, message, sender)
 				end
 			end
 		end
+	elseif message_id == hash("kaboom") then
+		endGame()
 	end
 end
 

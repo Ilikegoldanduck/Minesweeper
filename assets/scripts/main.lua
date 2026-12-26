@@ -60,9 +60,8 @@ function main.removeSurrounding(w, h)
 
     for i = -1, 1 do
         for j = -1, 1 do
-            local currMine = board[w + i][h + j]
-            if currMine ~= 0 then
-                table.insert(mines, currMine)
+            if (w + i > 0 and w + i <= #board and h + j > 0 and h + j < #board[1]) and board[w + i][h + j] ~= 0 then
+                table.insert(mines, board[w + i][h + j])
                 board[w + i][h + j] = 0
             end
         end
