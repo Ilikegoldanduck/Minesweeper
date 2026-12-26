@@ -25,8 +25,8 @@ function main.generateBoard()
     for i, v in ipairs(mineAmt) do
         local temp = 0
         while temp < v do
-            local width = math.random(0, x)
-            local height = math.random(0, y)
+            local width = math.random(1, x)
+            local height = math.random(1, y)
             if board[width][height] ~= 0 or (width ~= 0 and height ~= 0) then
                 if i == 1 then
                     board[width][height] = 1

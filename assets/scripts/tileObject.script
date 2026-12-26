@@ -31,10 +31,10 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("checkMine") and not handler.getTileChecked(self.x, self.y) then
 		handler.setTileChecked(self.x, self.y)
-		local mine = main.getCurrMine(self.x, self.y)
+		local mine = handler.getCurrMine(self.x, self.y)
 		if mine ~= 0 then
 			if mine == 1 then
-			sprite.play_flipbook("#sprite", "regularMine")
+			sprite.play_flipbook("#sprite", "normalMine")
 			elseif mine == 2 then
 			sprite.play_flipbook("#sprite", "doubleMine")
 			elseif mine == -1 then
@@ -42,7 +42,7 @@ function on_message(self, message_id, message, sender)
 			end
 			msg.post("/gameHandler#handler", "kaboom")
 		else
-			local mines = main.getMineList(self.x, self.y)
+			local mines = handler.getMineList(self.x, self.y)
 			local string = tostring(mines[1])
 			if mines[2] then
 				string = string .. "?"
@@ -52,7 +52,7 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("Flag") and not handler.getTileChecked(self.x, self.y) then
 		if message[1] then
 			if message[2] == 1 then
-				sprite.play_flipbook("#sprite", "regularFlag")
+				sprite.play_flipbook("#sprite", "normalFlag")
 			elseif message[2] == 2 then
 				sprite.play_flipbook("#sprite", "doubleFlag")
 			elseif message[2] == -1 then
