@@ -2,6 +2,7 @@ local main = {}
 
 local board = {}
 local boardChecked = {}
+local firstCheck = false
 local x, y = 10, 10 -- Length and Width
 
 local mineSize = 64 --in Pixels
@@ -10,7 +11,12 @@ local mineSize = 64 --in Pixels
 -- 1, -1, 2, -2 etc...
 local minePercent = {.2, 0, 0, 0}
 
+local function checkSurrounding(w, h, i, j)
+    return w <= i + 1 and w >= i - 1 and h <= j + 1 and h >= j - 1
+end
+
 function main.generateBoard()
+    firstCheck = false
     for i = 1, x do
         board[i] = {}
         boardChecked[i] = {}
@@ -20,14 +26,14 @@ function main.generateBoard()
         end
     end
     local area = x * y
-    local mineAmt = {math.floor(area * minePercent[1]), math.floor(area * minePercent[2]), math.floor(area * minePercent[3]) ,math.floor(area * minePercent[4])}
+    local mineAmt = {math.floor(area * minePercent[1]), math.floor(area * minePercent[2]), math.floor(area * minePercent[3]), math.floor(area * minePercent[4])}
 
     for i, v in ipairs(mineAmt) do
         local temp = 0
         while temp < v do
             local width = math.random(1, x)
             local height = math.random(1, y)
-            if board[width][height] ~= 0 or (width ~= 0 and height ~= 0) then
+            if board[width][height] == 0 then
                 if i == 1 then
                     board[width][height] = 1
                 elseif i == 2 then
@@ -39,6 +45,30 @@ function main.generateBoard()
                 end
                 temp = temp + 1
             end
+        end
+    end
+end
+
+function main.removeSurrounding(w, h)
+    local mines = {}
+
+    for i = -1, 1 do
+        for j = -1, 1 do
+            local currMine = board[w + i][h + j]
+            if currMine ~= 0 then
+                table.insert(mines, currMine)
+                board[w + i][h + j] = 0
+            end
+        end
+    end
+
+    pprint(mines)
+
+    while #mines > 0 do
+        local width = math.random(1, x)
+        local height = math.random(1, y)
+        if board[width][height] == 0 and not checkSurrounding(width, height, w, h) then
+            board[width][height] = table.remove(mines)
         end
     end
 end
@@ -85,6 +115,10 @@ function main.getTileChecked(w, h)
 end
 
 function main.setTileChecked(w, h)
+    if not firstCheck then
+        firstCheck = true
+        main.removeSurrounding(w, h)
+    end
     boardChecked[w][h] = true
 end
 

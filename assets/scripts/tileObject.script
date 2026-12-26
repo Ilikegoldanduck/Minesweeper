@@ -7,7 +7,6 @@ local handler = require("assets.scripts.main")
 
 function init(self)
 	sprite.play_flipbook("#sprite", "unchecked") 
-	pprint(self.x, self.y)
 end
 
 function final(self)
@@ -15,16 +14,6 @@ function final(self)
 end
 
 function update(self, dt)
-
-end
-
-function late_update(self, dt)
-	-- This function is called at the end of update cycle but before render
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
-end
-
-function fixed_update(self, dt)
 
 end
 
