@@ -1,4 +1,20 @@
+key_trigger {
+  input: KEY_1
+  action: "one"
+}
+key_trigger {
+  input: KEY_2
+  action: "two"
+}
+key_trigger {
+  input: KEY_3
+  action: "three"
+}
 mouse_trigger {
   input: MOUSE_BUTTON_1
-  action: "touch"
+  action: "check"
+}
+mouse_trigger {
+  input: MOUSE_BUTTON_2
+  action: "flag"
 }
