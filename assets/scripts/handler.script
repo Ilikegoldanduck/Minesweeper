@@ -6,12 +6,13 @@ function createBoard()
 	local size = handler.getSize()
 	for i = 0, size[1] do
 		for j = 0, size[2] do
-			factory.create("#tileFact", vmath.vector3(i * handler.getTileSize(), j * handler.getTileSize(), 0), nil, {"x" = i, "y" = j}, 1)
+			factory.create("#tileFact", vmath.vector3(i * handler.getTileSize(), j * handler.getTileSize(), 0), nil, {x = i, y = j}, 1 * (handler.getTileSize() / 16))
 		end
 	end
 end
 
 function init(self)
+	createBoard()
 	msg.post(".", "acquire_input_focus")
 end
 
@@ -47,8 +48,7 @@ function on_message(self, message_id, message, sender)
 end
 
 function on_input(self, action_id, action)
-	pprint(action)
-	if 
+	--pprint(action)
 end
 
 function on_reload(self)

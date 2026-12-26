@@ -1,9 +1,17 @@
 local currCollect = ""
+local handler = require("assets.scripts.main")
 
 function init(self)
 	currCollect = "game"
 	msg.post(".", "acquire_input_focus")
 	msg.post("#" .. currCollect, "load")
+	if currCollect == "game" then
+		local size = handler.getSize()
+		local Tsize = handler.getTileSize()
+		pprint(vmath.vector3(size[1] / 2 * Tsize, size[2] / 2 * Tsize, 0))
+		go.set_position("/camera", vmath.vector3(size[1] / 2 * Tsize, size[2] / 2 * Tsize, 0))
+		pprint("ran")
+	end
 end
 
 function on_message(self, message_id, message, sender)
@@ -15,5 +23,11 @@ function on_message(self, message_id, message, sender)
 		msg.post("#" .. currCollect, "unload")
 		msg.post("#" .. message[1], "load")
 		currCollect = message[1]
+		if currCollect == "game" then
+			local size = handler.getSize()
+			local Tsize = handler.getTileSize()
+			go.set_position("/camera", vmath.vector3(size[1] / 2 * Tsize, size[2] / 2 * Tsize, 0))
+			pprint(go.get_position("/camera"))
+		end
 	end
 end

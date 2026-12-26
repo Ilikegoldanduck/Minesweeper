@@ -2,9 +2,9 @@ local main = {}
 
 local board = {}
 local boardChecked = {}
-local x, y = 0, 0 -- Length and Width
+local x, y = 10, 10 -- Length and Width
 
-local mineSize = 16 --in Pixels
+local mineSize = 64 --in Pixels
 
 --Mine percent
 -- 1, -1, 2, -2 etc...
@@ -45,16 +45,18 @@ end
 
 function main.getMineList(w, h)
     local temp = 0
-    local mineAmt = 0
+    local hasNegative = false
     for i = -1, 1 do
         for j = -1, 1 do
             if (w + i > 0 and h + j > 0 and w + i <= x and h + j <= y) and (board[w + i][h + j] ~= 0) then
-                mineAmt = mineAmt + 1
+                if board[w + i][h + j] < 0 then
+                    hasNegative = true
+                end
                 temp = temp + board[w + i][h + j]
             end
         end
     end
-    return {temp, mineAmt}
+    return {temp, hasNegative}
 end
 
 function main.getCurrMine(w, h)
@@ -95,7 +97,7 @@ function main.getTileSize()
 end
 
 function main.getSize()
-    return {w, h}
+    return {x, y}
 end
 
 return main

@@ -3,7 +3,195 @@ tile_width: 16
 tile_height: 16
 collision_groups: "default"
 animations {
-  id: "anim"
+  id: "-1"
+  frames: 26
+}
+animations {
+  id: "-2"
+  frames: 27
+}
+animations {
+  id: "-3"
+  frames: 28
+}
+animations {
+  id: "-4"
+  frames: 29
+}
+animations {
+  id: "-5"
+  frames: 30
+}
+animations {
+  id: "-6"
+  frames: 31
+}
+animations {
+  id: "-7"
+  frames: 32
+}
+animations {
+  id: "-8"
+  frames: 33
+}
+animations {
+  id: "0"
+  frames: 8
+}
+animations {
+  id: "0?"
+  frames: 25
+}
+animations {
+  id: "1"
+  frames: 9
+}
+animations {
+  id: "10"
+  frames: 18
+}
+animations {
+  id: "10?"
+  frames: 43
+}
+animations {
+  id: "11"
+  frames: 19
+}
+animations {
+  id: "11?"
+  frames: 44
+}
+animations {
+  id: "12"
+  frames: 20
+}
+animations {
+  id: "12?"
+  frames: 45
+}
+animations {
+  id: "13"
+  frames: 21
+}
+animations {
+  id: "13?"
+  frames: 46
+}
+animations {
+  id: "14"
+  frames: 22
+}
+animations {
+  id: "14?"
+  frames: 47
+}
+animations {
+  id: "15"
+  frames: 23
+}
+animations {
+  id: "15?"
+  frames: 48
+}
+animations {
+  id: "16"
+  frames: 24
+}
+animations {
+  id: "1?"
+  frames: 34
+}
+animations {
+  id: "2"
+  frames: 10
+}
+animations {
+  id: "2?"
+  frames: 35
+}
+animations {
+  id: "3"
+  frames: 11
+}
+animations {
+  id: "3?"
+  frames: 36
+}
+animations {
+  id: "4"
+  frames: 12
+}
+animations {
+  id: "4?"
+  frames: 37
+}
+animations {
+  id: "5"
+  frames: 13
+}
+animations {
+  id: "5?"
+  frames: 38
+}
+animations {
+  id: "6"
+  frames: 14
+}
+animations {
+  id: "6?"
+  frames: 39
+}
+animations {
+  id: "7"
+  frames: 15
+}
+animations {
+  id: "7?"
+  frames: 40
+}
+animations {
+  id: "8"
+  frames: 16
+}
+animations {
+  id: "8?"
+  frames: 41
+}
+animations {
+  id: "9"
+  frames: 17
+}
+animations {
+  id: "9?"
+  frames: 42
+}
+animations {
+  id: "doubleFlag"
+  frames: 3
+}
+animations {
+  id: "doubleMine"
+  frames: 6
+}
+animations {
+  id: "negativeFlag"
+  frames: 4
+}
+animations {
+  id: "negativeMine"
+  frames: 7
+}
+animations {
+  id: "normalFlag"
+  frames: 2
+}
+animations {
+  id: "normalMine"
+  frames: 5
+}
+animations {
+  id: "unchecked"
   frames: 1
 }
 extrude_borders: 2

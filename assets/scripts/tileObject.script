@@ -1,12 +1,12 @@
-go.property(x, 0)
-go.property(y, 0)
+go.property("x", 0)
+go.property("y", 0)
 
-go.property(mineValue, 0)
+go.property("mineValue", 0)
 
 local handler = require("assets.scripts.main")
 
 function init(self)
-
+	sprite.play_flipbook("#sprite", "unchecked") 
 end
 
 function final(self)
@@ -29,17 +29,24 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("checkMine") and not handler.getTileChecked(self.x, self.y) then
-		if main.getCurrMine(self.x, self.y) ~= 0 then
-			--post a message back to main handler to end game
-			
+		handler.setTileChecked(self.x, self.y)
+		local mine = main.getCurrMine(self.x, self.y)
+		if mine ~= 0 then
+			if mine == 1 then
+			sprite.play_flipbook("#sprite", "regularMine")
+			elseif mine == 2 then
+			sprite.play_flipbook("#sprite", "doubleMine")
+			elseif mine == -1 then
+				sprite.play_flipbook("#sprite", "negativeMine")
+			end
+			msg.post("/gameHandler#handler", "kaboom")
 		else
 			local mines = main.getMineList(self.x, self.y)
-			if mines[2] == 0 then
-				--send message back to handler to check the surrounding areas 
-			else
-				--do the animation for setting animations 
+			local string = tostring(mines[1])
+			if mines[2] then
+				string = string .. "?"
 			end
-			handler.setTileChecked(self.x, self.y)
+			sprite.play_flipbook("#sprite", string)
 		end
 	end
 end

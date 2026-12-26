@@ -5,7 +5,7 @@ main_collection = /main/main.collectionc
 shared_state = 1
 
 [display]
-width = 960
+width = 640
 height = 640
 high_dpi = 1
 
@@ -21,4 +21,8 @@ scale_mode = stretch
 
 [project]
 title = Minesweeper
+
+[graphics]
+default_texture_min_filter = nearest
+default_texture_mag_filter = nearest
 
