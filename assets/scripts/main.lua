@@ -147,10 +147,10 @@ function main.getMaxAnims()
     return maxAnimFrames
 end
 
-function main.convert(string)
-    if string.len(string) > 3 then
-        local mod = string.sub(string, 1, -5)
-        local type = string.sub(string, -4)
+function main.convert(str)
+    if string.len(str) > 3 then
+        local mod = string.sub(str, 1, -5)
+        local type = string.sub(str, -4)
         local frame = 0
         if mod == "regular" then
             frame = 2
@@ -164,7 +164,7 @@ function main.convert(string)
         elseif type == "Flag" then
             return frame
         end
-    elseif tonumber(string) == nil then
+    elseif tonumber(str) == nil then
         local frame = tonumber(str:match("%d+"))
         if frame == 0 then
             return 25
@@ -172,10 +172,10 @@ function main.convert(string)
             return (33 + frame)
         end
     else
-        if tonumber(string) >= 0 then 
-            return (tonumber(string) + 8)
+        if tonumber(str) >= 0 then 
+            return (tonumber(str) + 8)
         else
-            return (25 - tonumber(string))
+            return (25 - tonumber(str))
         end
     end
 end
