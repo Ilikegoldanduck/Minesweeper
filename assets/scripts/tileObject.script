@@ -1,12 +1,18 @@
 go.property("x", 0)
 go.property("y", 0)
+go.property("tile", 0)
 
 go.property("mineValue", 0)
 
 local handler = require("assets.scripts.main")
 
 function init(self)
-	sprite.play_flipbook("#sprite", "unchecked") 
+	sprite.play_flipbook("#sprite", "unchecked")
+	if self.tile ~= 0 then
+		pprint(self.tile)
+		sprite.play_flipbook("#sprite", "allTiles")
+		go.set("#sprite", "cursor", (self.tile - 1) / handler.getMaxAnims())
+	end
 end
 
 function final(self)

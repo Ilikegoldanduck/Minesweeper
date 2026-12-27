@@ -7,6 +7,8 @@ local selectedFlag = 1
 
 local boardSize = {}
 
+local gameComplete = false
+
 --reminder to self: change this to use tilemaps instead because it's faster in the long run T^T 
 
 function createBoard()
@@ -25,15 +27,36 @@ function createBoard()
 end
 
 function endGame() --Broken right now
-	local size = boardSize[1] * boardSize[2]
-	local i = 0
+	gameComplete = true
+	local camPos = go.get_position("/camera")
+	local stuff = {11, 11}
+	local boardTable = {}
+	if camPos.x % 64 == 0 then
+		stuff[1] = 10
+	end
+	if camPos.y % 64 == 0 then
+		stuff[2] = 10
+	end
+	local x = math.floor((camPos.x - 320) / handler.getTileSize()) + 1
+	local y = math.floor((camPos.y - 320) / handler.getTileSize()) + 1
+	for i = 0, stuff[1] do
+		for j = 0, stuff[2] do
+			local temp = factory.create("#tileFact", vmath.vector3((x + i - .5) * handler.getTileSize(), (y + j - .5) * handler.getTileSize(), 0), nil, {x = x + i, y = y + j, tile = tilemap.get_tile("/tilemap#tiles", "layer1", x + i, y + j)}, 1 * (handler.getTileSize() / 16))
+			tilemap.set_tile("/tilemap#tiles", "layer1", x + i, y + j, 0)
+			table.insert(boardTable, temp)
+		end
+	end
+
+	
+	--[[
 	timer.delay(.1, true, function(self, handle)
-		if i == size - 1 then
+		if #boardTable == 0 then
 			timer.cancel(handle)
 		end
-		msg.post(boardTable[i % #boardTable + 1][math.floor(i / #boardTable) + 1], "kaboom")
-		i = i + 1
+		
+		msg.post(table.remove(boardTable), "kaboom")
 	end)
+	]]
 end
 
 function checkRegion(x, y)
@@ -59,6 +82,7 @@ function checkMine(x, y)
 			elseif currMine == 2 then
 				tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 6)
 			end
+			endGame()
 		elseif thing[2] then
 			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, handler.convert(thing[1] .. "?"))
 		else
