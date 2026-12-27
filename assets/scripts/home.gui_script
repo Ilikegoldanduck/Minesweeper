@@ -14,7 +14,7 @@ function on_message(self, message_id, message, sender)
 end
 
 function on_input(self, action_id, action)
-	if gui.pick_node(gui.get_node("playButton"), action.x, action.y) and action_id == hash("check") and action.pressed and not clicked then
+	if action_id == hash("check") and gui.pick_node(gui.get_node("playButton"), action.x, action.y) and action.pressed and not clicked then
 		clicked = true
 		gui.set_enabled(gui.get_node("playButton"), false)
 		msg.post("main:/go", "load_proxy", {"game", 1})
