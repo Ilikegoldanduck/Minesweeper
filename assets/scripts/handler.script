@@ -164,22 +164,25 @@ local movement = {vmath.vector3(0, 16, 0), vmath.vector3(0, -16, 0), vmath.vecto
 
 function checkDirections(action_id)
 	local camPos = go.get_position("/camera")
-	local x = math.floor((camPos.x - 320) / handler.getTileSize())
-	local y = math.floor((camPos.y - 320) / handler.getTileSize())
 	if action_id == hash("up") then
+		y = math.floor((camPos.y - 320) / handler.getTileSize())
 		if y ~= boardSize[2] - 10 then
 			go.set_position(camPos + movement[1], "/camera")
 		end
 	elseif action_id == hash("down") then
+		y = math.floor((camPos.y - 320 + 48) / handler.getTileSize())
 		if y ~= 0 then
 			go.set_position(camPos + movement[2], "/camera")
 		end
 	elseif action_id == hash("left") then
+		x = math.floor((camPos.x - 320 + 48) / handler.getTileSize())
+		pprint(x)
 		if x ~= 0 then
 			go.set_position(camPos + movement[3], "/camera")
 		end
 	elseif action_id == hash("right") then
-		if x ~= boardSize[1] - 10 then
+		x = math.floor((camPos.x - 320) / handler.getTileSize())
+		if x ~= boardSize[1] - 10 then 
 			go.set_position(camPos + movement[4], "/camera")
 		end
 	end
