@@ -26,7 +26,7 @@ function createBoard()
 	end
 end
 
-function endGame() --Broken right now
+function endGame(version) --Broken right now
 	gameComplete = true
 	local camPos = go.get_position("/camera")
 	local stuff = {11, 11}
@@ -47,16 +47,16 @@ function endGame() --Broken right now
 		end
 	end
 
-	
-	--[[
-	timer.delay(.1, true, function(self, handle)
+	timer.delay(.01, true, function(self, handle)
 		if #boardTable == 0 then
 			timer.cancel(handle)
+			if version == 1 then
+
+			end
 		end
 		
 		msg.post(table.remove(boardTable), "kaboom")
 	end)
-	]]
 end
 
 function checkRegion(x, y)
@@ -82,7 +82,7 @@ function checkMine(x, y)
 			elseif currMine == 2 then
 				tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 6)
 			end
-			endGame()
+			endGame(1)
 		elseif thing[2] then
 			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, handler.convert(thing[1] .. "?"))
 		else

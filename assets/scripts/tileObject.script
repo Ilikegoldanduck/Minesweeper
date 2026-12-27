@@ -15,49 +15,15 @@ function init(self)
 	end
 end
 
-function final(self)
-	
-end
-
-function update(self, dt)
-
-end
-
 function on_message(self, message_id, message, sender)
-	if message_id == hash("checkMine") and not handler.getTileChecked(self.x, self.y) then
-		handler.setTileChecked(self.x, self.y)
-		local mine = handler.getCurrMine(self.x, self.y)
-		if mine ~= 0 then
-			if mine == 1 then
-				sprite.play_flipbook("#sprite", "normalMine")
-			elseif mine == 2 then
-				sprite.play_flipbook("#sprite", "doubleMine")
-			elseif mine == -1 then
-				sprite.play_flipbook("#sprite", "negativeMine")
-			end
-			msg.post("/gameHandler#handler", "kaboom")
-		else
-			local mines = handler.getMineList(self.x, self.y)
-			local string = tostring(mines[1])
-			if mines[2] then
-				string = string .. "?"
-			end
-			if string == "0" then
-				msg.post("/gameHandler#handler", "checkRegion", {self.x, self.y})
-			end
-			sprite.play_flipbook("#sprite", string)
-		end
-	elseif message_id == hash("Flag") and not handler.getTileChecked(self.x, self.y) then
-		if message[1] then
-			if message[2] == 1 then
-				sprite.play_flipbook("#sprite", "normalFlag")
-			elseif message[2] == 2 then
-				sprite.play_flipbook("#sprite", "doubleFlag")
-			elseif message[2] == -1 then
-				sprite.play_flipbook("#sprite", "negativeFlag")
-			end
-		else
-			sprite.play_flipbook("#sprite", "unchecked")
-		end
+	if message_id == hash("kaboom") then
+		local pos = go.get_position()
+		go.animate(".", "position.y", go.PLAYBACK_ONCE_FORWARD, math.random(25, 30) + pos.y, go.EASING_OUTSINE, .5, 0, function()
+			go.animate(".", "position.y", go.PLAYBACK_ONCE_FORWARD, pos.y - 640, go.EASING_INSINE, 1.5)
+		end)
+		go.animate(".", "position.x", go.PLAYBACK_ONCE_FORWARD, math.random(-35, 35) + pos.x, go.EASING_LINEAR, 2)
+		go.animate(".", "euler.z", go.PLAYBACK_ONCE_FORWARD, math.floor(math.random(-5, 5)) * 5, go.EASING_LINEAR, 2, 0, function()
+			go.delete()
+		end)
 	end
 end
