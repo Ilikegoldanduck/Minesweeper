@@ -8,6 +8,17 @@ textures {
   texture: "/assets/imgbin/guistuff.tilesource"
 }
 nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "something idk"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
   position {
     x: 320.0
     y: 704.0
@@ -19,6 +30,7 @@ nodes {
   type: TYPE_BOX
   texture: "guistuff/top"
   id: "box"
+  parent: "something idk"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -42,6 +54,7 @@ nodes {
   }
   type: TYPE_BOX
   id: "box1"
+  parent: "something idk"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -62,6 +75,7 @@ nodes {
   text: "MINESWEEPER"
   font: "pixel"
   id: "text"
+  parent: "something idk"
   inherit_alpha: true
 }
 nodes {
@@ -84,6 +98,7 @@ nodes {
   }
   type: TYPE_BOX
   id: "playButton"
+  parent: "something idk"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -102,6 +117,22 @@ nodes {
   id: "text1"
   parent: "playButton"
   inherit_alpha: true
+}
+nodes {
+  position {
+    x: 320.0
+    y: -64.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  type: TYPE_BOX
+  texture: "guistuff/bottom"
+  id: "bottom"
+  parent: "something idk"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
 }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT

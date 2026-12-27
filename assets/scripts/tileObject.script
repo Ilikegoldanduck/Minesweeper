@@ -8,7 +8,6 @@ local handler = require("assets.scripts.main")
 
 function init(self)
 	if self.tile ~= 0 then
-		pprint(self.tile)
 		sprite.play_flipbook("#sprite", "allTiles", nil, {offset = (self.tile - 1) / handler.getMaxAnims()})
 	else
 		sprite.play_flipbook("#sprite", "unchecked")

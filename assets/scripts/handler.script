@@ -1,29 +1,47 @@
 local handler = require("assets.scripts.main")
 
-local boardTable = {}
 local boardFlagTable = {}
 
 local selectedFlag = 1
 
 local boardSize = {}
 
-local gameComplete = false
+local gameComplete = true
 
 --reminder to self: change this to use tilemaps instead because it's faster in the long run T^T 
 
 function createBoard()
 	handler.generateBoard()
 	boardSize = handler.getSize()
+	local x = 1
+	local y = 1
+	timer.delay(.01, true, function(self, handle)
+		pprint(x, y)
+		if x == 1 then
+			boardFlagTable[y] = {}
+			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 1)
+			x = x + 1
+			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 1)
+		elseif x == boardSize[1] then
+			x = 1
+			y = y + 1
+			if y > boardSize[2] then
+				timer.cancel(handle) 
+				gameComplete = false
+			end
+		else
+			x = x + 1
+			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 1)
+		end
+	end)
+	--[[
 	for i = 1, boardSize[1] do
-		boardTable[i] = {}
 		boardFlagTable[i] = {}
 		for j = 1, boardSize[2] do
-			tilemap.set_tile("/tilemap#tiles", "layer1", i, j, 1)
-			--local temp = factory.create("#tileFact", vmath.vector3((i - .5) * handler.getTileSize(), (j - .5) * handler.getTileSize(), 0), nil, {x = i, y = j}, 1 * (handler.getTileSize() / 16))
-			--boardTable[i][j] =  temp
 			boardFlagTable[i][j] = false
 		end
 	end
+	]]
 end
 
 function endGame(version) --Broken right now
