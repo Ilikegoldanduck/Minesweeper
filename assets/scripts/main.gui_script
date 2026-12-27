@@ -15,10 +15,8 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("started") then
 		run = true
-	elseif message_id == hash("start") then
-		gui.set_enabled(gui.get_node("temp"), true)
-	elseif message_id == hash("end") then
-		gui.set_enabled(gui.get_node("temp"), false)
+	elseif message_id == hash("update") then
+		gui.set_text(gui.get_node("text"), message[1])
 	end
 end
 

@@ -3,7 +3,7 @@ local main = {}
 local board = {}
 local boardChecked = {}
 local firstCheck = false
-local x, y = 11, 11 -- Length and Width
+local x, y = 10, 10 -- Length and Width
 local nonMines = 0
 
 local mineSize = 64 --in Pixels
@@ -53,6 +53,10 @@ function main.generateBoard()
     end
 
     nonMines = x * y - minesStuff
+end
+
+function main.getMines()
+    return x * y - nonMines
 end
 
 function main.removeSurrounding(w, h)
