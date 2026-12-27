@@ -74,6 +74,7 @@ function endGame(version) --Broken right now
 		msg.post(table.remove(boardTable), "kaboom")
 		if #boardTable == 0 then
 			timer.cancel(handle)
+			msg.post("/camera#gamePage", "ended")
 		end
 	end)
 end

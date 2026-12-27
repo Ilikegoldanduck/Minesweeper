@@ -15,6 +15,11 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("started") then
 		run = true
+	elseif message_id == hash("ended") then
+		gui.set_text(gui.get_node("text"), 999)
+		gui.set_text(gui.get_node("text1"), 99999)
+		timer = 300
+		run = false
 	elseif message_id == hash("update") then
 		gui.set_text(gui.get_node("text"), message[1])
 	end

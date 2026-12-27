@@ -40,7 +40,7 @@ nodes {
     y: 30.0
   }
   type: TYPE_TEXT
-  text: "1"
+  text: "999"
   font: "pixel"
   id: "text"
   layer: "text"
@@ -79,7 +79,7 @@ nodes {
     y: 30.0
   }
   type: TYPE_TEXT
-  text: "999"
+  text: "99999"
   font: "pixel"
   id: "text1"
   layer: "text"
