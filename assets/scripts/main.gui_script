@@ -2,7 +2,7 @@ local run = false
 local timer = 300
 
 function init(self)
-
+	msg.post(".", "acquire_input_focus")
 end
 
 function update(self, dt)
@@ -26,5 +26,11 @@ function on_message(self, message_id, message, sender)
 end
 
 function on_input(self, action_id, action)
-	
+	if action_id == hash("one") and action.pressed then
+		gui.set_position(gui.get_node("border"), vmath.vector3(96, 60, 0))
+	elseif action_id == hash("two") and action.pressed then
+		gui.set_position(gui.get_node("border"), vmath.vector3(244, 60, 0))
+	elseif action_id == hash("three") and action.pressed then
+		gui.set_position(gui.get_node("border"), vmath.vector3(396, 60, 0))
+	end
 end

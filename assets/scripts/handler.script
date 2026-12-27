@@ -126,9 +126,6 @@ function flagTile(x, y, isFlag)
 	end
 end
 
-function init(self)
-end
-
 function final(self)
 	-- Add finalization code here
 	-- Learn more: https://defold.com/manuals/script/
@@ -222,6 +219,13 @@ function on_input(self, action_id, action)
 		end
 	elseif not gameComplete then
 		checkDirections(action_id)
+	end
+	if action_id == hash("one") and action.pressed then
+		selectedFlag = 1
+	elseif action_id == hash("two") and action.pressed then
+		selectedFlag = 2
+	elseif action_id == hash("three") and action.pressed then
+		selectedFlag = 3
 	end
 end
 
