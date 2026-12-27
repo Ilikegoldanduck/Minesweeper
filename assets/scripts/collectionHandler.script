@@ -13,8 +13,15 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("proxy_unloaded") then
 		
 	elseif message_id == hash("load") then
-		msg.post("#" .. currCollect, "unload")
-		msg.post("#" .. message[1], "load")
+		if message[1] == "home" then
+			msg.post("#" .. message[1], "load")
+			timer.delay(5, false, function()
+				msg.post("#" .. currCollect, "unload")
+			end)
+		else
+			msg.post("#" .. currCollect, "unload")
+			msg.post("#" .. message[1], "load")
+		end
 		currCollect = message[1]
 	end
 end

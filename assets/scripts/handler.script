@@ -52,7 +52,7 @@ function endGame(version) --Broken right now
 		if #boardTable == 0 then
 			timer.cancel(handle)
 			if version == 1 then
-				msg.post("main:/gameHandler#home", "load")
+				msg.post("main:/go", "load", {"home"})
 			end
 		end
 	end)

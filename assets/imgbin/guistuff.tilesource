@@ -1,0 +1,13 @@
+image: "/assets/imgbin/guistuff.png"
+tile_width: 160
+tile_height: 32
+collision_groups: "default"
+animations {
+  id: "bottom"
+  frames: 2
+}
+animations {
+  id: "top"
+  frames: 1
+}
+extrude_borders: 2

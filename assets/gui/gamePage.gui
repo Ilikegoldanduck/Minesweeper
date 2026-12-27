@@ -1,0 +1,236 @@
+fonts {
+  name: "pixel"
+  font: "/assets/fonts/pixel.font"
+}
+textures {
+  name: "guistuff"
+  texture: "/assets/imgbin/guistuff.tilesource"
+}
+nodes {
+  position {
+    x: 320.0
+    y: 64.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  type: TYPE_BOX
+  texture: "guistuff/bottom"
+  id: "bottom"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 320.0
+    y: 832.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  type: TYPE_BOX
+  texture: "guistuff/top"
+  id: "top"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 458.0
+    y: 836.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 50.0
+    y: 30.0
+  }
+  type: TYPE_TEXT
+  text: "1"
+  font: "pixel"
+  id: "text"
+  layer: "textlayer"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 458.0
+    y: 836.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  size {
+    x: 36.0
+    y: 24.0
+  }
+  type: TYPE_BOX
+  id: "flagCounter"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 458.0
+    y: 836.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  size {
+    x: 32.0
+    y: 20.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "flagCounter1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 140.0
+    y: 836.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 50.0
+    y: 30.0
+  }
+  type: TYPE_TEXT
+  text: "999"
+  font: "pixel"
+  id: "text1"
+  layer: "textlayer"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 140.0
+    y: 836.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  size {
+    x: 58.0
+    y: 24.0
+  }
+  type: TYPE_BOX
+  id: "timerCounter"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 140.0
+    y: 836.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  size {
+    x: 54.0
+    y: 20.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "timerCounter1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 96.0
+    y: 60.0
+  }
+  size {
+    x: 96.0
+    y: 96.0
+  }
+  type: TYPE_BOX
+  id: "border"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: 50.0
+  }
+  size {
+    x: 4.0
+    y: 104.0
+  }
+  type: TYPE_BOX
+  id: "box"
+  parent: "border"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -50.0
+  }
+  size {
+    x: 4.0
+    y: 104.0
+  }
+  type: TYPE_BOX
+  id: "box1"
+  parent: "border"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: 50.0
+  }
+  size {
+    x: 104.0
+    y: 4.0
+  }
+  type: TYPE_BOX
+  id: "box2"
+  parent: "border"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: -50.0
+  }
+  size {
+    x: 104.0
+    y: 4.0
+  }
+  type: TYPE_BOX
+  id: "box3"
+  parent: "border"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+layers {
+  name: "textlayer"
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT
