@@ -18,10 +18,10 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("kaboom") then
 		local pos = go.get_position()
-		go.animate(".", "position.y", go.PLAYBACK_ONCE_FORWARD, math.random(25, 30) + pos.y, go.EASING_OUTSINE, .5, 0, function()
-			go.animate(".", "position.y", go.PLAYBACK_ONCE_FORWARD, pos.y - 640, go.EASING_INSINE, 1.5)
+		go.animate(".", "position.y", go.PLAYBACK_ONCE_FORWARD, math.random(25, 30) + pos.y, go.EASING_OUTCUBIC, .5, 0, function()
+			go.animate(".", "position.y", go.PLAYBACK_ONCE_FORWARD, pos.y - 704, go.EASING_INSINE, 1.5)
 		end)
-		go.animate(".", "position.x", go.PLAYBACK_ONCE_FORWARD, math.random(-35, 35) + pos.x, go.EASING_LINEAR, 2)
+		go.animate(".", "position.x", go.PLAYBACK_ONCE_FORWARD, math.random(-60, 60) + pos.x, go.EASING_LINEAR, 2)
 		go.animate(".", "euler.z", go.PLAYBACK_ONCE_FORWARD, math.floor(math.random(-5, 5)) * 5, go.EASING_LINEAR, 2, 0, function()
 			go.delete()
 		end)

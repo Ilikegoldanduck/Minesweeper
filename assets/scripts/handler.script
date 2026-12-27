@@ -48,14 +48,13 @@ function endGame(version) --Broken right now
 	end
 
 	timer.delay(.01, true, function(self, handle)
+		msg.post(table.remove(boardTable), "kaboom")
 		if #boardTable == 0 then
 			timer.cancel(handle)
 			if version == 1 then
 
 			end
 		end
-		
-		msg.post(table.remove(boardTable), "kaboom")
 	end)
 end
 
