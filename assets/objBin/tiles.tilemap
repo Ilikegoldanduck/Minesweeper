@@ -8,51 +8,6 @@ layers {
     tile: 0
   }
   cell {
-    x: 1
-    y: 0
-    tile: 0
-  }
-  cell {
-    x: 2
-    y: 0
-    tile: 0
-  }
-  cell {
-    x: 3
-    y: 0
-    tile: 0
-  }
-  cell {
-    x: 4
-    y: 0
-    tile: 0
-  }
-  cell {
-    x: 5
-    y: 0
-    tile: 0
-  }
-  cell {
-    x: 6
-    y: 0
-    tile: 0
-  }
-  cell {
-    x: 7
-    y: 0
-    tile: 0
-  }
-  cell {
-    x: 8
-    y: 0
-    tile: 0
-  }
-  cell {
-    x: 9
-    y: 0
-    tile: 0
-  }
-  cell {
     x: 400
     y: 400
     tile: 0

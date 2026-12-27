@@ -24,7 +24,7 @@ function createBoard()
 	end
 end
 
-function endGame()
+function endGame() --Broken right now
 	local size = boardSize[1] * boardSize[2]
 	local i = 0
 	timer.delay(.1, true, function(self, handle)
@@ -50,7 +50,16 @@ function checkMine(x, y)
 	if not handler.getTileChecked(x, y) then
 		handler.setTileChecked(x, y)
 		local thing = handler.getMineList(x, y)
-		if thing[2] then
+		if handler.getCurrMine(x, y) ~= 0 then
+			local currMine = handler.getCurrMine(x, y)
+			if currMine == -1 then
+				tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 7)
+			elseif currMine == 1 then
+				tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 5)
+			elseif currMine == 2 then
+				tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 6)
+			end
+		elseif thing[2] then
 			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, handler.convert(thing[1] .. "?"))
 		else
 			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, handler.convert(thing[1]))
