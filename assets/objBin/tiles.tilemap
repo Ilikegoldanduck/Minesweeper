@@ -52,5 +52,10 @@ layers {
     y: 0
     tile: 0
   }
+  cell {
+    x: 400
+    y: 400
+    tile: 0
+  }
 }
 material: "/builtins/materials/tile_map.material"

@@ -160,22 +160,22 @@ function main.convert(string)
             frame = 4
         end
         if type == "Mine" then
-            return (frame + 3) / maxAnimFrames
+            return (frame + 3)
         elseif type == "Flag" then
-            return frame / maxAnimFrames
+            return frame
         end
     elseif tonumber(string) == nil then
         local frame = tonumber(str:match("%d+"))
         if frame == 0 then
-            return 25 / maxAnimFrames
+            return 25
         else
-            return (33 + frame) / maxAnimFrames
+            return (33 + frame)
         end
     else
         if tonumber(string) >= 0 then 
-            return (tonumber(string) + 8) / maxAnimFrames
+            return (tonumber(string) + 8)
         else
-            return (25 - tonumber(string)) / maxAnimFrames
+            return (25 - tonumber(string))
         end
     end
 end
