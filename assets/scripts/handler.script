@@ -16,17 +16,23 @@ function createBoard()
 	local x = 1
 	local y = 1
 	timer.delay(.01, true, function(self, handle)
-		pprint(x, y)
 		if x == 1 then
 			boardFlagTable[y] = {}
 			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 1)
 			x = x + 1
 			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 1)
-		elseif x == boardSize[1] then
+		elseif x == 10 then
 			x = 1
 			y = y + 1
-			if y > boardSize[2] then
+			if y > 10 then
 				timer.cancel(handle) 
+				for i = 1, boardSize[1] do
+					boardFlagTable[i] = {}
+					for j = 1, boardSize[2] do
+						boardFlagTable[i][j] = false
+						tilemap.set_tile("/tilemap#tiles", "layer1", i, j, 1)
+					end
+				end
 				gameComplete = false
 			end
 		else
@@ -34,14 +40,6 @@ function createBoard()
 			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 1)
 		end
 	end)
-	--[[
-	for i = 1, boardSize[1] do
-		boardFlagTable[i] = {}
-		for j = 1, boardSize[2] do
-			boardFlagTable[i][j] = false
-		end
-	end
-	]]
 end
 
 function endGame(version) --Broken right now
@@ -124,7 +122,7 @@ function init(self)
 	msg.post(".", "acquire_input_focus")
 	local size = handler.getSize()
 	local Tsize = handler.getTileSize()
-	go.set_position(vmath.vector3(size[1] / 2 * Tsize, size[2] / 2 * Tsize, 0), "/camera")
+	go.set_position(vmath.vector3(320, 320, 0), "/camera")
 end
 
 function final(self)

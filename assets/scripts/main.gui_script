@@ -1,11 +1,13 @@
-
+local timer = 300
 
 function init(self)
 
 end
 
-function update(self, dt)
-	
+function fixed_update(self, dt)
+	pprint("ran")
+	timer = timer - dt
+	gui.set_text(gui.get_node("text1"), math.floor(timer))
 end
 
 function on_message(self, message_id, message, sender)

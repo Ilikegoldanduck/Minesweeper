@@ -1,3 +1,4 @@
+script: "/assets/scripts/main.gui_script"
 fonts {
   name: "pixel"
   font: "/assets/fonts/pixel.font"
