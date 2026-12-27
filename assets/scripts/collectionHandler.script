@@ -4,23 +4,26 @@ local handler = require("assets.scripts.main")
 function init(self)
 	currCollect = "home"
 	msg.post(".", "acquire_input_focus")
-	msg.post("#" .. currCollect, "load")
+	msg.post("#home", "load")
+	msg.post("#home", "enable")
+	msg.post("#game", "load")
+	msg.post("#menu", "load")
 end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("proxy_loaded") then
-		msg.post(sender, "enable")
+
 	elseif message_id == hash("proxy_unloaded") then
 		
-	elseif message_id == hash("load") then
+	elseif message_id == hash("load_proxy") then
 		if message[1] == "home" then
-			msg.post("#" .. message[1], "load")
+			msg.post("#home", "enable")
 			timer.delay(5, false, function()
-				msg.post("#" .. currCollect, "unload")
+				msg.post("#" .. currCollect, "disable")
 			end)
 		else
-			msg.post("#" .. currCollect, "unload")
-			msg.post("#" .. message[1], "load")
+			msg.post("#" .. currCollect, "disable")
+			msg.post("#" .. message[1], "enable")
 		end
 		currCollect = message[1]
 	end

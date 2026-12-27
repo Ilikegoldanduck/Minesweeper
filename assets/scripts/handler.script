@@ -52,7 +52,7 @@ function endGame(version) --Broken right now
 		if #boardTable == 0 then
 			timer.cancel(handle)
 			if version == 1 then
-				msg.post("main:/go", "load", {"home"})
+				msg.post("main:/go", "load_proxy", {"home"})
 			end
 		end
 	end)
@@ -147,7 +147,7 @@ function on_input(self, action_id, action)
 	if not gameComplete and (action_id == hash("check") or action_id == hash("flag")) and action.pressed then
 		local camPos = go.get_position("/camera")
 		local x = math.floor((action.x + (camPos.x - 320)) / handler.getTileSize()) + 1
-		local y = math.floor((action.y + (camPos.y - 320)) / handler.getTileSize()) + 1
+		local y = math.floor((action.y + (camPos.y - 320 - 128)) / handler.getTileSize()) + 1
 		if action_id == hash("check") and not boardFlagTable[x][y] then
 			checkMine(x, y)
 		elseif action_id == hash("flag") then

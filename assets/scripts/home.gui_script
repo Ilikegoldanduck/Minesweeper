@@ -6,7 +6,7 @@ function on_input(self, action_id, action)
 	if gui.pick_node(gui.get_node("playButton"), action.x, action.y) and action_id == hash("check") and action.pressed then
 		--gui.animate()
 		pprint("ran")
-		msg.post("main:/go", "load", {"game"})
+		msg.post("main:/go", "load_proxy", {"game"})
 	end
 end
 
