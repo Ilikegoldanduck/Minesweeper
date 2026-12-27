@@ -2,7 +2,7 @@ local currCollect = ""
 local handler = require("assets.scripts.main")
 
 function init(self)
-	currCollect = "game"
+	currCollect = "home"
 	msg.post(".", "acquire_input_focus")
 	msg.post("#" .. currCollect, "load")
 end

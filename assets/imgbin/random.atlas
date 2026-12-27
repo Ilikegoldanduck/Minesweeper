@@ -1,0 +1,4 @@
+images {
+  image: "/assets/imgbin/homebackground.png"
+}
+extrude_borders: 2
