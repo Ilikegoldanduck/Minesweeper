@@ -201,7 +201,7 @@ function on_input(self, action_id, action)
 		end
 		if action_id == hash("check") and not boardFlagTable[x][y] then
 			checkMine(x, y)
-		elseif action_id == hash("flag") then
+		elseif action_id == hash("flag") and tilemap.get_tile("/tilemap#tiles", "layer1", x, y) == 1 then
 			if boardFlagTable[x][y] then
 				boardFlagTable[x][y] = false
 				flagTile(x, y, false)
