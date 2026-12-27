@@ -23,9 +23,9 @@ function on_message(self, message_id, message, sender)
 		local mine = handler.getCurrMine(self.x, self.y)
 		if mine ~= 0 then
 			if mine == 1 then
-			sprite.play_flipbook("#sprite", "normalMine")
+				sprite.play_flipbook("#sprite", "normalMine")
 			elseif mine == 2 then
-			sprite.play_flipbook("#sprite", "doubleMine")
+				sprite.play_flipbook("#sprite", "doubleMine")
 			elseif mine == -1 then
 				sprite.play_flipbook("#sprite", "negativeMine")
 			end

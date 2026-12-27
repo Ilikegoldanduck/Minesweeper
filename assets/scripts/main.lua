@@ -3,7 +3,7 @@ local main = {}
 local board = {}
 local boardChecked = {}
 local firstCheck = false
-local x, y = 10, 8 -- Length and Width
+local x, y = 10, 10 -- Length and Width
 local nonMines = 0
 
 local mineSize = 64 --in Pixels
