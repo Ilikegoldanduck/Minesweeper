@@ -9,31 +9,20 @@ textures {
 }
 nodes {
   position {
-    x: 320.0
-    y: 64.0
+    x: 140.0
+    y: 836.0
   }
   scale {
     x: 4.0
     y: 4.0
   }
-  type: TYPE_BOX
-  texture: "guistuff/bottom"
-  id: "bottom"
-  inherit_alpha: true
-  size_mode: SIZE_MODE_AUTO
-}
-nodes {
-  position {
-    x: 320.0
-    y: 832.0
-  }
-  scale {
-    x: 4.0
-    y: 4.0
+  size {
+    x: 58.0
+    y: 24.0
   }
   type: TYPE_BOX
-  texture: "guistuff/top"
-  id: "top"
+  id: "timerCounter"
+  layer: "midlayer"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -54,7 +43,7 @@ nodes {
   text: "1"
   font: "pixel"
   id: "text"
-  layer: "textlayer"
+  layer: "text"
   inherit_alpha: true
 }
 nodes {
@@ -72,29 +61,7 @@ nodes {
   }
   type: TYPE_BOX
   id: "flagCounter"
-  inherit_alpha: true
-  size_mode: SIZE_MODE_AUTO
-}
-nodes {
-  position {
-    x: 458.0
-    y: 836.0
-  }
-  scale {
-    x: 4.0
-    y: 4.0
-  }
-  size {
-    x: 32.0
-    y: 20.0
-  }
-  color {
-    x: 0.0
-    y: 0.0
-    z: 0.0
-  }
-  type: TYPE_BOX
-  id: "flagCounter1"
+  layer: "midlayer"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -115,24 +82,22 @@ nodes {
   text: "999"
   font: "pixel"
   id: "text1"
-  layer: "textlayer"
+  layer: "text"
   inherit_alpha: true
 }
 nodes {
   position {
-    x: 140.0
-    y: 836.0
+    x: 320.0
+    y: 64.0
   }
   scale {
     x: 4.0
     y: 4.0
   }
-  size {
-    x: 58.0
-    y: 24.0
-  }
   type: TYPE_BOX
-  id: "timerCounter"
+  texture: "guistuff/bottom"
+  id: "bottom"
+  layer: "bottom"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -156,6 +121,47 @@ nodes {
   }
   type: TYPE_BOX
   id: "timerCounter1"
+  layer: "midlayer"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 320.0
+    y: 832.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  type: TYPE_BOX
+  texture: "guistuff/top"
+  id: "top"
+  layer: "bottom"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 458.0
+    y: 836.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  size {
+    x: 32.0
+    y: 20.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "flagCounter1"
+  layer: "midlayer"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -170,6 +176,7 @@ nodes {
   }
   type: TYPE_BOX
   id: "border"
+  layer: "midlayer"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
   visible: false
@@ -231,7 +238,13 @@ nodes {
   size_mode: SIZE_MODE_AUTO
 }
 layers {
-  name: "textlayer"
+  name: "bottom"
+}
+layers {
+  name: "midlayer"
+}
+layers {
+  name: "text"
 }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT
