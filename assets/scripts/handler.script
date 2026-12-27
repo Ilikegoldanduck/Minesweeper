@@ -145,7 +145,7 @@ function on_message(self, message_id, message, sender)
 end
 
 function on_input(self, action_id, action)
-	if (action_id == hash("check") or action_id == hash("flag")) and action.pressed then
+	if not gameComplete and (action_id == hash("check") or action_id == hash("flag")) and action.pressed then
 		local camPos = go.get_position("/camera")
 		local x = math.floor((action.x + (camPos.x - 320)) / handler.getTileSize()) + 1
 		local y = math.floor((action.y + (camPos.y - 320)) / handler.getTileSize()) + 1
