@@ -50,6 +50,7 @@ end
 
 function endGame(version) --Broken right now
 	if version == 1 then
+		handler.reset()
 		msg.post("main:/go", "load_proxy", {"home"})
 	end
 	gameComplete = true

@@ -22,6 +22,15 @@ local function checkSurrounding(w, h, i, j)
     return w <= i + 1 and w >= i - 1 and h <= j + 1 and h >= j - 1
 end
 
+function main.reset()
+    error = 0
+    flagDisable = false
+    timerDisable = false
+    minePercent = {.15, 0, 0}
+    x, y = 10, 10
+    timer = 300
+end
+
 function main.generateBoard()
     if error > 0 then
         if math.random(0, 1) == 1 then
