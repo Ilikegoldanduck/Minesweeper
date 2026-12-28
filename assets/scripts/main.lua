@@ -9,15 +9,27 @@ local timer = 300
 
 local mineSize = 64 --in Pixels
 
+local flagDisable = false
+local timerDisable = false
+local error = 0
+local calculatedError = 0
+
 --Mine percent
 -- 1, -1, 2, -2 etc...
-local minePercent = {.01, 0, 0, 0}
+local minePercent = {.01, 0, 0}
 
 local function checkSurrounding(w, h, i, j)
     return w <= i + 1 and w >= i - 1 and h <= j + 1 and h >= j - 1
 end
 
 function main.generateBoard()
+    if error > 0 then
+        if math.random(0, 1) == 1 then
+            calculatedError = math.random(0, error)
+        else
+            calculatedError = -1 * math.random(0, error)
+        end
+    end
     firstCheck = false
     for i = 1, x do
         board[i] = {}
@@ -28,7 +40,7 @@ function main.generateBoard()
         end
     end
     local area = x * y
-    local mineAmt = {math.floor(area * minePercent[1]), math.floor(area * minePercent[2]), math.floor(area * minePercent[3]), math.floor(area * minePercent[4])}
+    local mineAmt = {math.floor(area * minePercent[1]), math.floor(area * minePercent[2]), math.floor(area * minePercent[3])}
 
     local minesStuff = 0
 
@@ -44,8 +56,6 @@ function main.generateBoard()
                     board[width][height] = -1
                 elseif i == 3 then
                     board[width][height] = 2
-                elseif i == 4 then
-                    board[width][height] = -2
                 end
                 temp = temp + 1
                 minesStuff = minesStuff + 1
@@ -185,22 +195,75 @@ function main.convert(str)
     end
 end
 
+local function reduceDensity(mineType, reduceAmt)
+    if minePercent[mineType] - reduceAmt < 0 then
+        minePercent[mineType] = 0
+    else
+        minePercent[mineType] = minePercent[mineType] - reduceAmt
+    end
+end
+
 function main.select(i)
     --Huge if table just because I can heh
     if i == 1 then
-        x = x + 1
-        y = y + 1
+        x = x + 3
+        y = y + 3
+        
     elseif i == 2 then
         timer = timer - 60
-        minePercent[1] = minePercent[1] - .01
+        reduceDensity(1, .01)
+        reduceDensity(2, .01)
+        reduceDensity(3, .01)
     elseif i == 3 then
-        minePercent[2] = minePercent[2] + .01 
+        minePercent[2] = minePercent[2] + .01
     elseif i == 4 then
-        minePercent[3] = minePercent[1] / 2
+        minePercent[3] = minePercent[3] + minePercent[1] / 2
         minePercent[1] = minePercent[1] / 2
     elseif i == 5 then
+        minePercent[1] = minePercent[1] + .02
+        timer = timer + 30
+    elseif i == 6 then
+        temp = minePercent[1]
+        minePercent[1] = minePercent[3]
+        minePercent[3] = minePercent[2]
+        minePercent[2] = temp
+    elseif i == 7 then
+        minePercent[1] = minePercent[1] + minePercent[2] / 2
+        minePercent[2] = minePercent[2] / 2
+    elseif i == 8 then
+        if not flagDisable then
+            flagDisable = true
+            reduceDensity(1, .06)
+        end
+    elseif i == 9 then
+        if not timerDisable then
+            timerDisable = true
+            timer = timer + 120        
+        end
+    elseif i == 10 then
+        error = error + 5
+        timer = timer + 60
+    elseif i == 11 then
+
+    elseif i == 12 then
 
     end
+end
+
+function main.returnTimerDisable()
+    return timerDisable
+end
+
+function main.returnFlagDisable()
+    return flagDisable
+end
+
+function main.returnError()
+    return calculatedError
+end
+
+function main.returnTimer()
+    return timer
 end
 
 return main

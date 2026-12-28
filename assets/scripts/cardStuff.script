@@ -1,4 +1,4 @@
-local maxCards = 4
+local maxCards = 10
 
 local cards = {}
 

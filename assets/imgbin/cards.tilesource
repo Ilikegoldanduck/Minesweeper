@@ -9,5 +9,11 @@ animations {
   frames: 2
   frames: 3
   frames: 4
+  frames: 5
+  frames: 6
+  frames: 7
+  frames: 8
+  frames: 9
+  frames: 10
 }
 extrude_borders: 2

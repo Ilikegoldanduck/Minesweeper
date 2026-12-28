@@ -1,6 +1,8 @@
 local run = false
 local timer = 300
 
+local handler = require("assets.scripts.main")
+
 function init(self)
 	msg.post(".", "acquire_input_focus")
 end
@@ -8,7 +10,22 @@ end
 function update(self, dt)
 	if run then
 		timer = timer - dt
-		gui.set_text(gui.get_node("text1"), math.floor(timer))
+		if not handler.returnFlagDisable() then
+			gui.set_text(gui.get_node("text1"), math.ceil(timer))
+		end
+		if timer <= 0 then
+			run = false
+			msg.post("/gameHandler", "timeOver")
+			gui.set_text(gui.get_node("text1"), 0)
+			local temp = 0
+			timer.delay(.1, true, function(self, handle)
+				if temp == 6 then
+					timer.cancel(handle)
+				end
+				temp = temp + 1
+				gui.set_visible(gui.get_node("text1"), false)
+			end)
+		end
 	end
 end
 
@@ -18,10 +35,10 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("ended") then
 		gui.set_text(gui.get_node("text"), 999)
 		gui.set_text(gui.get_node("text1"), 99999)
-		timer = 300
+		timer = handler.returnTimer()
 		run = false
 	elseif message_id == hash("update") then
-		gui.set_text(gui.get_node("text"), message[1])
+		gui.set_text(gui.get_node("text"), message[1] + handler.returnError())
 	end
 end
 
