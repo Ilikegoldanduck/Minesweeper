@@ -12,19 +12,20 @@ Keybinds:
 
 Play via Itch.io Link!
  - For now it'll only be on there because I don't wanna do anything other than just regular html and I'm lazy :3
-![SmilyFace](image.png)
+![Smily Face](image.png)
 
 ## Week 10
 Basically just a lot of doing the background work
 
-    - Added main minesweeper game
-    - Added Home, Main game and Card selection
-    - Added 10 cards:
-        - Changes things from increasing mine density to removing specific functions
-        - Example:
-        ![3 Cards: One that converts half of current negative mines to regular mines, one that expands the map, one that creates error to mine counter](image-1.png)
-    - Added 3 mine types and flag types (regular, double, negative)
-    - Added timer and counter
-    - Added background to Home screen
-        - Inspired off Windows XP Background
-    - Silly animations for generating and ungenerating map
+ - Added main minesweeper game
+ - Added Home, Main game and Card selection
+ - Added 10 cards:
+   - Changes things from increasing mine density to removing specific functions
+   - Example:
+    ![3 Cards: One that converts half of current negative mines to regular mines, one that expands the map, one that creates error to mine counter](image-1.png)
+ - Added 3 mine types and flag types (regular, double, negative) 
+ - Added timer and counter 
+ - Added background to Home screen
+   - Inspired off Windows XP Background
+   ![Home Background](image-2.png)
+ - Silly animations for generating and ungenerating map

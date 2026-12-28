@@ -1,5 +1,5 @@
 local run = false
-local timer = 300
+local timer = handler.returnTimer()
 
 local handler = require("assets.scripts.main")
 
