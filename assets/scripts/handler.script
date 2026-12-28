@@ -4,6 +4,7 @@ local boardFlagTable = {}
 
 local selectedFlag = 1
 local flagsPlaced = 0
+local minesClicked = 0
 
 local boardSize = {}
 
@@ -13,6 +14,7 @@ local gameComplete = true
 
 function createBoard()
 	flagsPlaced = 0
+	minesClicked = 0
 	handler.generateBoard()
 	boardSize = handler.getSize()
 	local x = 1
@@ -75,6 +77,11 @@ function endGame(version) --Broken right now
 		if #boardTable == 0 then
 			timer.cancel(handle)
 			msg.post("/camera#gamePage", "ended")
+			if version == 2 then
+				timer.delay(2, false, function()
+					msg.post("main:/go", "load_proxy", {"card"})
+				end)
+			end
 		end
 	end)
 end
@@ -114,6 +121,10 @@ function checkMine(x, y)
 			if thing[1] == 0 and not thing[2] then
 				checkRegion(x, y)
 			end
+		end
+		minesClicked = minesClicked + 1
+		if minesClicked == handler.getnonMines() then
+			endGame(2)
 		end
 	end
 end

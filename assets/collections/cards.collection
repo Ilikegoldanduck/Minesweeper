@@ -6,10 +6,6 @@ embedded_instances {
   "  id: \"cardStuff\"\n"
   "  component: \"/assets/scripts/cardStuff.script\"\n"
   "}\n"
-  "components {\n"
-  "  id: \"gamePage\"\n"
-  "  component: \"/assets/gui/gamePage.gui\"\n"
-  "}\n"
   ""
 }
 embedded_instances {

@@ -5,9 +5,10 @@ function init(self)
 	currCollect = "home"
 	msg.post(".", "acquire_input_focus")
 	msg.post("#home", "load")
-	msg.post("#home", "enable")
 	msg.post("#game", "load")
 	msg.post("#menu", "load")
+	msg.post("#card", "load") 
+	msg.post("#home", "enable")
 end
 
 function on_message(self, message_id, message, sender)
@@ -33,7 +34,15 @@ function on_message(self, message_id, message, sender)
 						currCollect = message[1]
 					end)
 				end)
+			elseif message[2] == 2 then
+				msg.post("#" .. currCollect, "disable")
+				currCollect = message[1]
+				msg.post("mainGame:/gameHandler", "startGame")
 			end
+		elseif message[1] == "card" then
+			msg.post("#" .. message[1], "enable")
+			msg.post("cards:/handler", "start")
+			currCollect = message[1]
 		end
 	end
 end

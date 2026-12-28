@@ -5,12 +5,13 @@ local boardChecked = {}
 local firstCheck = false
 local x, y = 10, 10 -- Length and Width
 local nonMines = 0
+local timer = 300
 
 local mineSize = 64 --in Pixels
 
 --Mine percent
 -- 1, -1, 2, -2 etc...
-local minePercent = {.2, 0, 0, 0}
+local minePercent = {.01, 0, 0, 0}
 
 local function checkSurrounding(w, h, i, j)
     return w <= i + 1 and w >= i - 1 and h <= j + 1 and h >= j - 1
@@ -184,13 +185,20 @@ function main.convert(str)
     end
 end
 
-function handler.select(i)
+function main.select(i)
     --Huge if table just because I can heh
     if i == 1 then
-
+        x = x + 1
+        y = y + 1
     elseif i == 2 then
-
+        timer = timer - 60
+        minePercent[1] = minePercent[1] - .01
     elseif i == 3 then
+        minePercent[2] = minePercent[2] + .01 
+    elseif i == 4 then
+        minePercent[3] = minePercent[1] / 2
+        minePercent[1] = minePercent[1] / 2
+    elseif i == 5 then
 
     end
 end
