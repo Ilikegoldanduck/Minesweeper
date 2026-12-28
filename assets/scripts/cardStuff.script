@@ -20,9 +20,9 @@ function on_message(self, message_id, message, sender)
 		while cards[2] == cards[3] or cards[1] == cards[3] do
 			cards[3] = math.random(1, maxCards)
 		end
-		go.set("/card1#card", "cursor", cards[1] / maxCards)
-		go.set("/card2#card", "cursor", cards[2] / maxCards)
-		go.set("/card3#card", "cursor", cards[3] / maxCards)
+		go.set("/card1#card", "cursor", (cards[1] - 1) / maxCards)
+		go.set("/card2#card", "cursor", (cards[2] - 1) / maxCards)
+		go.set("/card3#card", "cursor", (cards[3] - 1) / maxCards)
 		go.animate("/card1", "position.y", go.PLAYBACK_ONCE_FORWARD, 320, go.EASING_OUTELASTIC, 4)
 		timer.delay(.025, false, function()
 			go.animate("/card2", "position.y", go.PLAYBACK_ONCE_FORWARD, 320, go.EASING_OUTELASTIC, 4)
