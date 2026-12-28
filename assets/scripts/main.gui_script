@@ -1,7 +1,7 @@
 local run = false
-local timer = handler.returnTimer()
 
 local handler = require("assets.scripts.main")
+local timer = handler.returnTimer()
 
 function init(self)
 	msg.post(".", "acquire_input_focus")
