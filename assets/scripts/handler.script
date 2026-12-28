@@ -29,7 +29,7 @@ function createBoard()
 			x = 1
 			y = y + 1
 			if y > 10 then
-				timer.cancel(handle) 
+				timer.cancel(handle)
 				msg.post("/camera#gamePage", "started")
 				msg.post("/camera#gamePage", "update", {handler.getMines()})
 				for i = 1, boardSize[1] do
