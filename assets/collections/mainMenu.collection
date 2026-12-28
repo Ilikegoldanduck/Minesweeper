@@ -6,9 +6,5 @@ embedded_instances {
 }
 embedded_instances {
   id: "msHandler"
-  data: "components {\n"
-  "  id: \"handler\"\n"
-  "  component: \"/assets/scripts/handler.script\"\n"
-  "}\n"
-  ""
+  data: ""
 }

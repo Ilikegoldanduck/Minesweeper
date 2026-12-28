@@ -1,0 +1,88 @@
+name: "cards"
+scale_along_z: 0
+embedded_instances {
+  id: "handler"
+  data: "components {\n"
+  "  id: \"cardStuff\"\n"
+  "  component: \"/assets/scripts/cardStuff.script\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"gamePage\"\n"
+  "  component: \"/assets/gui/gamePage.gui\"\n"
+  "}\n"
+  ""
+}
+embedded_instances {
+  id: "card1"
+  data: "embedded_components {\n"
+  "  id: \"card\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"anim\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/imgbin/cards.tilesource\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 110.0
+  }
+  scale3 {
+    x: 2.0
+    y: 2.0
+  }
+}
+embedded_instances {
+  id: "card2"
+  data: "embedded_components {\n"
+  "  id: \"card\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"anim\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 96.0\\n"
+  "  y: 128.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/imgbin/cards.tilesource\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 320.0
+  }
+  scale3 {
+    x: 2.0
+    y: 2.0
+  }
+}
+embedded_instances {
+  id: "card3"
+  data: "embedded_components {\n"
+  "  id: \"card\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"anim\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 96.0\\n"
+  "  y: 128.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/imgbin/cards.tilesource\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 530.0
+  }
+  scale3 {
+    x: 2.0
+    y: 2.0
+  }
+}

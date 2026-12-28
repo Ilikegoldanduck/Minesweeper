@@ -184,4 +184,15 @@ function main.convert(str)
     end
 end
 
+function handler.select(i)
+    --Huge if table just because I can heh
+    if i == 1 then
+
+    elseif i == 2 then
+
+    elseif i == 3 then
+
+    end
+end
+
 return main
