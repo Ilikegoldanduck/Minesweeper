@@ -14,6 +14,11 @@ local gameComplete = true
 
 function createBoard()
 	go.set_position(vmath.vector3(), "/gameHandler")
+	for i = 1, 10 do
+		for j = 1, 10 do
+			tilemap.set_tile("/tilemap#tiles", "layer1", i, j, 0)
+		end
+	end
 	flagsPlaced = 0
 	minesClicked = 0
 	handler.generateBoard()
