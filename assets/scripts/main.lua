@@ -14,9 +14,11 @@ local timerDisable = false
 local error = 0
 local calculatedError = 0
 
+local now = os.date("*t")
+
 --Mine percent
 -- 1, -1, 2, -2 etc...
-local minePercent = {.15, 0, 0}
+local minePercent = {.01, 0, 0}
 
 local function checkSurrounding(w, h, i, j)
     return w <= i + 1 and w >= i - 1 and h <= j + 1 and h >= j - 1
@@ -32,6 +34,8 @@ function main.reset()
 end
 
 function main.generateBoard()
+    math.randomseed(now.sec * now.min * now.hour)
+
     if error > 0 then
         if math.random(0, 1) == 1 then
             calculatedError = math.random(0, error)
