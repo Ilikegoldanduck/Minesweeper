@@ -14,6 +14,12 @@ Play via Itch.io Link!
  - For now it'll only be on there because I don't wanna do anything other than just regular html and I'm lazy :3
 ![Smily Face](image.png)
 
+## Week 11
+
+Bug Fixes:
+ - Return camera back to normal position when moving to card selection screen 
+ - See something with double trouble?
+
 ## Week 10
 Basically just a lot of doing the background work
 

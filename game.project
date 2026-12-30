@@ -19,6 +19,8 @@ world_count = 5
 
 [html5]
 scale_mode = stretch
+show_fullscreen_button = 0
+show_made_with_defold = 0
 
 [project]
 title = Minesweeper
