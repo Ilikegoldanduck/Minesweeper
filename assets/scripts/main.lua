@@ -3,7 +3,7 @@ local main = {}
 local board = {}
 local boardChecked = {}
 local firstCheck = false
-local x, y = 10, 10 -- Length and Width
+local x, y = 13, 13 -- Length and Width
 local nonMines = 0
 local timer = 300
 
@@ -18,7 +18,7 @@ local now = os.date("*t")
 
 --Mine percent
 -- 1, -1, 2, -2 etc...
-local minePercent = {0, .15, 0}
+local minePercent = {0, .01, 0}
 
 local function checkSurrounding(w, h, i, j)
     return w <= i + 1 and w >= i - 1 and h <= j + 1 and h >= j - 1
@@ -176,7 +176,6 @@ function main.getMaxAnims()
 end
 
 function main.convert(str)
-    pprint(str)
     if string.len(str) > 3 then
         local mod = string.sub(str, 1, -5)
         local type = string.sub(str, -4)
