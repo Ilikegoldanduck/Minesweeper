@@ -13,6 +13,7 @@ local gameComplete = true
 --reminder to self: change this to use tilemaps instead because it's faster in the long run T^T 
 
 function createBoard()
+	go.set_position(vmath.vector3(), "/gameHandler")
 	flagsPlaced = 0
 	minesClicked = 0
 	handler.generateBoard()
@@ -67,7 +68,7 @@ function endGame(version) --Broken right now
 	local y = math.floor((-camPos.y) / handler.getTileSize())
 	for i = 1, stuff[1] do
 		for j = 1, stuff[2] do
-			local temp = factory.create("#tileFact", vmath.vector3((x + i - .5) * handler.getTileSize(), (y + j - .5) * handler.getTileSize(), 0), nil, {x = x + i, y = y + j, tile = tilemap.get_tile("/tilemap#tiles", "layer1", x + i, y + j)}, 1 * (handler.getTileSize() / 16))
+			local temp = factory.create("#tileFact", vmath.vector3((i - .5) * handler.getTileSize(), (j - .5) * handler.getTileSize(), 0), nil, {x = x + i, y = y + j, tile = tilemap.get_tile("/tilemap#tiles", "layer1", x + i, y + j)}, 1 * (handler.getTileSize() / 16))
 			tilemap.set_tile("/tilemap#tiles", "layer1", x + i, y + j, 0)
 			table.insert(boardTable, temp)
 		end
@@ -181,26 +182,24 @@ end
 local movement = {vmath.vector3(0, 64, 0), vmath.vector3(0, -64, 0), vmath.vector3(-64, 0, 0), vmath.vector3(64, 0, 0)}
 
 function checkDirections(action_id)
-	local camPos = go.get_position("/gameHandler")
+	local gpos = go.get_position("/gameHandler")
 	if action_id == hash("up") then
-		y = math.floor((camPos.y) / handler.getTileSize())
-		if y ~= boardSize[2] - 10 then
-			go.set_position(camPos - movement[1], "/gameHandler")
+		y = math.floor(gpos.y / handler.getTileSize())
+		if y ~= - boardSize[2] + 10 then
+			go.set_position(gpos - movement[1], "/gameHandler")
 		end
 	elseif action_id == hash("down") then
-		y = math.floor((camPos.y + 48) / handler.getTileSize())
-		if y ~= 0 then
-			go.set_position(camPos - movement[2], "/gameHandler")
+		if gpos.y ~= 0 then
+			go.set_position(gpos - movement[2], "/gameHandler")
 		end
 	elseif action_id == hash("left") then
-		x = math.floor((camPos.x + 48) / handler.getTileSize())
-		if x ~= 0 then
-			go.set_position(camPos - movement[3], "/gameHandler")
+		if gpos.x ~= 0 then
+			go.set_position(gpos - movement[3], "/gameHandler")
 		end
 	elseif action_id == hash("right") then
-		x = math.floor((camPos.x) / handler.getTileSize())
-		if x ~= boardSize[1] - 10 then 
-			go.set_position(camPos - movement[4], "/gameHandler")
+		x = math.floor(gpos.x / handler.getTileSize())
+		if x ~= - boardSize[1] + 10 then 
+			go.set_position(gpos - movement[4], "/gameHandler")
 		end
 	end
 end
