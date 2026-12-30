@@ -3,8 +3,9 @@ local main = {}
 local board = {}
 local boardChecked = {}
 local firstCheck = false
-local x, y = 13, 13 -- Length and Width
+local x, y = 10, 10 -- Length and Width
 local nonMines = 0
+local mineCount = 0
 local timer = 300
 
 local mineSize = 64 --in Pixels
@@ -34,6 +35,7 @@ function main.reset()
 end
 
 function main.generateBoard()
+    mineCount = 0
     math.randomseed(now.sec * now.min * now.hour)
 
     if error > 0 then
@@ -65,10 +67,13 @@ function main.generateBoard()
             if board[width][height] == 0 then
                 if i == 1 then
                     board[width][height] = 1
+                    mineCount = mineCount + 1
                 elseif i == 2 then
                     board[width][height] = -1
+                    mineCount = mineCount - 1
                 elseif i == 3 then
                     board[width][height] = 2
+                    mineCount = mineCount + 2
                 end
                 temp = temp + 1
                 minesStuff = minesStuff + 1
@@ -81,6 +86,10 @@ end
 
 function main.getMines()
     return x * y - nonMines
+end
+
+function main.getMineCount()
+    return mineCount
 end
 
 function main.removeSurrounding(w, h)
