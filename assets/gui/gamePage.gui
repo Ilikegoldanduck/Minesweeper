@@ -366,6 +366,70 @@ nodes {
   parent: "readyPrompt"
   inherit_alpha: true
 }
+nodes {
+  position {
+    x: -64.0
+    y: 448.0
+  }
+  rotation {
+    z: 90.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  type: TYPE_BOX
+  texture: "guistuff/side"
+  id: "side"
+  layer: "underBottom"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: 65.75
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.47058824
+    y: 0.47058824
+    z: 0.47058824
+  }
+  type: TYPE_BOX
+  id: "box4"
+  parent: "side"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 80.0
+    y: 32.0
+  }
+  rotation {
+    z: -90.0
+  }
+  scale {
+    x: 0.2
+    y: 0.2
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  font: "pixel"
+  id: "text6"
+  pivot: PIVOT_NW
+  parent: "side"
+  inherit_alpha: true
+}
+layers {
+  name: "underBottom"
+}
 layers {
   name: "bottom"
 }
@@ -374,6 +438,9 @@ layers {
 }
 layers {
   name: "text"
+}
+layers {
+  name: "layer"
 }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT

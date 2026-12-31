@@ -87,6 +87,17 @@ function main.getMines()
     return x * y - nonMines
 end
 
+function main.getDensity()
+    return minePercent
+end
+
+function main.hasError()
+    if error ~= 0 then
+        return "±" .. error
+    end
+    return "None"
+end
+
 function main.getMineCount()
     return mineCount
 end
