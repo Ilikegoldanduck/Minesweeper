@@ -4,10 +4,26 @@ tile_height: 32
 collision_groups: "default"
 animations {
   id: "bottom"
-  frames: 2
+  frames: 5
+}
+animations {
+  id: "side"
+  frames: 6
 }
 animations {
   id: "top"
+  frames: 4
+}
+animations {
+  id: "topv1"
   frames: 1
+}
+animations {
+  id: "topv2"
+  frames: 2
+}
+animations {
+  id: "topv3"
+  frames: 3
 }
 extrude_borders: 2

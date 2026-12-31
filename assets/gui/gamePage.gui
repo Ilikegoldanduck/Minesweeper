@@ -135,7 +135,7 @@ nodes {
     y: 4.0
   }
   type: TYPE_BOX
-  texture: "guistuff/top"
+  texture: "guistuff/topv1"
   id: "top"
   layer: "bottom"
   inherit_alpha: true
