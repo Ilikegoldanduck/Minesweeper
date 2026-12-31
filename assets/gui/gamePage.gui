@@ -406,8 +406,8 @@ nodes {
 }
 nodes {
   position {
-    x: 80.0
-    y: 32.0
+    x: 79.0
+    y: 31.0
   }
   rotation {
     z: -90.0
