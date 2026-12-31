@@ -229,7 +229,8 @@ function fixed_update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == hash("checkRegion") then
+	if message_id == hash("timeOver") then
+		endGame(1)
 	elseif message_id == hash("kaboom") then
 		endGame()
 	elseif message_id == hash("startGame") then

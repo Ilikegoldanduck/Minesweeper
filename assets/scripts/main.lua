@@ -6,7 +6,7 @@ local firstCheck = false
 local x, y = 10, 10 -- Length and Width
 local nonMines = 0
 local mineCount = 0
-local timer = 300
+local timers = 3
 
 local mineSize = 64 --in Pixels
 
@@ -33,7 +33,7 @@ function main.reset()
     timerDisable = false
     minePercent = {.15, 0, 0}
     x, y = 10, 10
-    timer = 300
+    timers = 300
     health = maxHealth
 end
 
@@ -236,7 +236,7 @@ function main.select(i)
         y = y + 3
         
     elseif i == 2 then
-        timer = timer - 60
+        timers = timers - 60
         reduceDensity(1, .01)
         reduceDensity(2, .01)
         reduceDensity(3, .01)
@@ -247,7 +247,7 @@ function main.select(i)
         minePercent[1] = minePercent[1] / 2
     elseif i == 5 then
         minePercent[1] = minePercent[1] + .02
-        timer = timer + 30
+        timers = timers + 30
     elseif i == 6 then
         temp = minePercent[1]
         minePercent[1] = minePercent[3]
@@ -264,11 +264,11 @@ function main.select(i)
     elseif i == 9 then
         if not timerDisable then
             timerDisable = true
-            timer = timer + 120        
+            timers = timers + 120        
         end
     elseif i == 10 then
         error = error + 5
-        timer = timer + 60
+        timers = timers + 60
     elseif i == 11 then
 
     elseif i == 12 then
@@ -289,7 +289,7 @@ function main.returnError()
 end
 
 function main.returnTimer()
-    return timer
+    return timers
 end
 
 return main
