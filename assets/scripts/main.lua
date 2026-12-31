@@ -11,6 +11,7 @@ local timers = 300
 local mineSize = 64 --in Pixels
 
 local flagDisable = false
+local flagDisappear = false
 local timerDisable = false
 local error = 0
 local calculatedError = 0
@@ -238,24 +239,55 @@ local function reduceDensity(mineType, reduceAmt)
     end
 end
 
+local cardInventory = {}
+
+local maxCards = 15
+
+function main.restockCards()
+    for i = 1, maxCards do
+        cardInventory[i] = i
+    end
+end
+
+function main.getRandomCard()
+    return table.remove(cardInventory, math.random(1, #cardInventory))
+end
+
+function main.returnCard(num)
+    table.insert(cardInventory, num)
+end
+
+function main.getCardsAvail()
+    return #cardInventory
+end
+
+local function removeCard(num)
+    for i, v in ipairs(cardInventory) do
+        if v == num then
+            table.remove(cardInventory, i)
+        end
+    end
+end
+
 function main.select(i)
     --Huge if table just because I can heh
     if i == 1 then
         x = x + 3
         y = y + 3
+        reduceDensity(1, .01)
     elseif i == 2 then
         timers = timers - 60
         reduceDensity(1, .01)
         reduceDensity(2, .01)
         reduceDensity(3, .01)
     elseif i == 3 then
-        minePercent[2] = minePercent[2] + .01
+        minePercent[2] = minePercent[2] + .03
     elseif i == 4 then
         minePercent[3] = minePercent[3] + minePercent[1] / 2
         minePercent[1] = minePercent[1] / 2
     elseif i == 5 then
-        minePercent[1] = minePercent[1] + .02
-        timers = timers + 30
+        minePercent[1] = minePercent[1] + .06
+        timers = timers + 60
     elseif i == 6 then
         temp = minePercent[1]
         minePercent[1] = minePercent[3]
@@ -267,6 +299,7 @@ function main.select(i)
     elseif i == 8 then
         if not flagDisable then
             flagDisable = true
+            removeCard(11)
             reduceDensity(1, .06)
         end
     elseif i == 9 then
@@ -278,8 +311,27 @@ function main.select(i)
         error = error + 5
         timers = timers + 60
     elseif i == 11 then
-
+        flagDisappear = true
+        timer = timer + 60
     elseif i == 12 then
+        timer = timer - 120
+        reduceDensity(1, .02)
+        reduceDensity(2, .02)
+        reduceDensity(3, .02)
+    elseif i == 13 then
+        minePercent[2] = minePercent[2] + .02
+        minePercent[1] = minePercent[1] + .02
+        reduceDensity(3, .04)
+    elseif i == 14 then
+        minePercent[1] = minePercent[1] + .02
+    elseif i == 15 then
+        x = x + 2
+        y = y + 2
+    elseif i == 16 then
+    elseif i == 17 then
+    elseif i == 18 then
+    elseif i == 19 then
+    elseif i == 20 then
 
     end
 end
