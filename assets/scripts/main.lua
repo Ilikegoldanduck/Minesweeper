@@ -35,7 +35,7 @@ end
 function main.generateBoard()
     local now = os.date("*t")
     mineCount = 0
-    math.randomseed(now.sec * now.min * now.hour)
+    math.randomseed((now.sec + 1) * (now.min + 1) * (now.hour + 1))
 
     if error > 0 then
         if math.random(0, 1) == 1 then
@@ -240,7 +240,6 @@ function main.select(i)
     if i == 1 then
         x = x + 3
         y = y + 3
-        
     elseif i == 2 then
         timers = timers - 60
         reduceDensity(1, .01)
