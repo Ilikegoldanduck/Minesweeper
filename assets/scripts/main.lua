@@ -30,6 +30,7 @@ function main.reset()
     minePercent = {.15, 0, 0}
     x, y = 10, 10
     timers = 300
+    calculatedError = 0
 end
 
 function main.generateBoard()
@@ -43,6 +44,8 @@ function main.generateBoard()
         else
             calculatedError = -1 * math.random(0, error)
         end
+    else
+        calculatedError = 0
     end
     firstCheck = false
     for i = 1, x do
@@ -78,7 +81,7 @@ function main.generateBoard()
                 minesStuff = minesStuff + 1
             end
         end
-    end
+    end 
 
     nonMines = x * y - minesStuff
 end
