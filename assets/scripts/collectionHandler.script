@@ -26,7 +26,7 @@ function on_message(self, message_id, message, sender)
 					msg.post("#" .. message[1], "enable")
 					msg.post("mainGame:/gameHandler", "startGame")
 					msg.post("cards:/handler", "startstart")
-					timer.delay(1, false, function()
+					timer.delay(1, false, function() 
 						msg.post("#" .. currCollect, "disable")
 						currCollect = message[1]
 					end)

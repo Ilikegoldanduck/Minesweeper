@@ -79,7 +79,6 @@ function createBoard()
 						tilemap.set_tile("/tilemap#tiles", "layer1", i, j, 1)
 					end
 				end
-				gameComplete = false
 			end
 		else
 			x = x + 1
@@ -94,12 +93,12 @@ function endGame(version) --Broken right now
 		handler.reset()
 		msg.post("main:/go", "load_proxy", {"home"})
 		msg.post("/camera#gamePage", "losePrompt", {true})
-		timer.delay(2, false, function()
+		timer.delay(1, false, function()
 			msg.post("/camera#gamePage", "losePrompt", {false})
 		end)
 	elseif version == 2 then
 		msg.post("/camera#gamePage", "winPrompt", {true})
-		timer.delay(2, false, function()
+		timer.delay(1, false, function()
 			msg.post("/camera#gamePage", "winPrompt", {false})
 		end)
 	end
@@ -253,6 +252,8 @@ function on_message(self, message_id, message, sender)
 		local size = handler.getSize()
 		local Tsize = handler.getTileSize()
 		go.set_position(vmath.vector3(320, 320, 0), "/camera")
+	elseif message_id == hash("startt") then
+		gameComplete = false
 	end
 end
 
@@ -261,7 +262,7 @@ local movement = {vmath.vector3(0, 64, 0), vmath.vector3(0, -64, 0), vmath.vecto
 function checkDirections(action_id)
 	local gpos = go.get_position("/gameHandler")
 	if action_id == hash("up") then
-		y = math.floor(gpos.y / handler.getTileSize())
+	 	y = math.floor(gpos.y / handler.getTileSize())
 		if y ~= - boardSize[2] + 10 then
 			go.set_position(gpos - movement[1], "/gameHandler")
 			curr00[2] = curr00[2] + 1

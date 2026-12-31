@@ -1,5 +1,7 @@
 local run = false
 
+local promptOn = false
+
 local handler = require("assets.scripts.main")
 local timers = handler.returnTimer()
 
@@ -12,6 +14,8 @@ function update(self, dt)
 		timers = timers - dt
 		if not handler.returnTimerDisable() then
 			gui.set_text(gui.get_node("text1"), math.ceil(timers))
+		else
+			gui.set_text(gui.get_node("text1"), 99999)
 		end
 		if timers <= 0 then
 			run = false
@@ -31,8 +35,12 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("started") then
+		--maybe set a prompt that asks ready? and once clicked it starts the actual game
+		--also works well with just a infodump screen before you start the board i guess
+
 		gui.set_visible(gui.get_node("text1"), true)
-		run = true
+		promptOn = true
+		gui.set_enabled(gui.get_node("readyPrompt"), true)
 	elseif message_id == hash("ended") then
 		gui.set_text(gui.get_node("text"), 999)
 		gui.set_text(gui.get_node("text1"), 99999)
@@ -48,6 +56,12 @@ function on_message(self, message_id, message, sender)
 end
 
 function on_input(self, action_id, action)
+	if promptOn and ((action_id == hash("check") and gui.pick_node(gui.get_node("readyPrompt"), action.x, action.y)) or action_id == hash("confirm")) and action.pressed then
+		promptOn = false
+		gui.set_enabled(gui.get_node("readyPrompt"), false)
+		run = true
+		msg.post("/gameHandler", "startt")
+	end
 	if action_id == hash("one") and action.pressed then
 		gui.set_position(gui.get_node("border"), vmath.vector3(96, 60, 0))
 	elseif action_id == hash("two") and action.pressed then

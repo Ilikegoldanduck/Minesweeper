@@ -309,6 +309,63 @@ nodes {
   parent: "losePrompt"
   inherit_alpha: true
 }
+nodes {
+  position {
+    x: 320.0
+    y: 448.0
+  }
+  size {
+    x: 220.0
+    y: 100.0
+  }
+  color {
+    x: 0.2
+    y: 0.2
+    z: 0.2
+  }
+  type: TYPE_BOX
+  id: "readyPrompt"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: 15.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "READY?"
+  font: "pixel"
+  id: "text4"
+  parent: "readyPrompt"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    y: -30.0
+  }
+  scale {
+    x: 0.75
+    y: 0.75
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "space or click"
+  font: "pixel"
+  id: "text5"
+  parent: "readyPrompt"
+  inherit_alpha: true
+}
 layers {
   name: "bottom"
 }

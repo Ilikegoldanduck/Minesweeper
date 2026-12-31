@@ -6,7 +6,7 @@ local firstCheck = false
 local x, y = 10, 10 -- Length and Width
 local nonMines = 0
 local mineCount = 0
-local timers = 3
+local timers = 300
 
 local mineSize = 64 --in Pixels
 
@@ -14,10 +14,6 @@ local flagDisable = false
 local timerDisable = false
 local error = 0
 local calculatedError = 0
-
-
-local health = 3
-local maxHealth = 3
 
 --Mine percent
 -- 1, -1, 2, -2 etc...
@@ -34,7 +30,6 @@ function main.reset()
     minePercent = {.15, 0, 0}
     x, y = 10, 10
     timers = 300
-    health = maxHealth
 end
 
 function main.generateBoard()
