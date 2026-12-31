@@ -10,7 +10,7 @@ end
 function update(self, dt)
 	if run then
 		timer = timer - dt
-		if not handler.returnFlagDisable() then
+		if not handler.returnTimerDisable() then
 			gui.set_text(gui.get_node("text1"), math.ceil(timer))
 		end
 		if timer <= 0 then
