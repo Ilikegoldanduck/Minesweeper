@@ -14,6 +14,13 @@ local gameComplete = true
 
 --reminder to self: change this to use tilemaps instead because it's faster in the long run T^T 
 
+function disableArrows()
+	msg.post("/arroww", "disable")
+	msg.post("/arrowe", "disable")
+	msg.post("/arrows", "disable")
+	msg.post("/arrown", "disable")
+end
+
 function arrowCheck()
 	pprint(curr00)
 	if curr00[1] ~= 0 then
@@ -83,6 +90,7 @@ function createBoard()
 end
 
 function endGame(version) --Broken right now
+	disableArrows()
 	if version == 1 then
 		handler.reset()
 		msg.post("main:/go", "load_proxy", {"home"})
@@ -135,7 +143,7 @@ end
 function flagTile(x, y, isFlag)
 	local mod = selectedFlag
 	if selectedFlag == 3 then
-		mod = -1 
+		mod = -1
 	end
 	if isFlag then
 		tilemap.set_tile("/tilemap#tiles", "layer1", x, y, selectedFlag + 1)
