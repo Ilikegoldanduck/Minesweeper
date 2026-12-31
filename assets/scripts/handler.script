@@ -22,7 +22,6 @@ function disableArrows()
 end
 
 function arrowCheck()
-	pprint(curr00)
 	if curr00[1] ~= 0 then
 		msg.post("/arroww", "enable")
 	else
@@ -94,7 +93,15 @@ function endGame(version) --Broken right now
 	if version == 1 then
 		handler.reset()
 		msg.post("main:/go", "load_proxy", {"home"})
+		msg.post("/camera#gamePage", "losePrompt", {true})
+		timer.delay(2, false, function()
+			msg.post("/camera#gamePage", "losePrompt", {false})
+		end)
 	elseif version == 2 then
+		msg.post("/camera#gamePage", "winPrompt", {true})
+		timer.delay(2, false, function()
+			msg.post("/camera#gamePage", "winPrompt", {false})
+		end)
 	end
 	gameComplete = true
 	local camPos = go.get_position("/gameHandler")

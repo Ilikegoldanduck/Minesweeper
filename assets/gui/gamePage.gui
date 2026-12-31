@@ -237,6 +237,78 @@ nodes {
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
+nodes {
+  position {
+    x: 320.0
+    y: 448.0
+  }
+  size {
+    x: 260.0
+    y: 80.0
+  }
+  color {
+    x: 0.2
+    y: 0.2
+    z: 0.2
+  }
+  type: TYPE_BOX
+  id: "winPrompt"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  enabled: false
+}
+nodes {
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "YOU WIN"
+  font: "pixel"
+  id: "text2"
+  parent: "winPrompt"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 320.0
+    y: 448.0
+  }
+  size {
+    x: 280.0
+    y: 80.0
+  }
+  color {
+    x: 0.2
+    y: 0.2
+    z: 0.2
+  }
+  type: TYPE_BOX
+  id: "losePrompt"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  enabled: false
+}
+nodes {
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "YOU LOSE"
+  font: "pixel"
+  id: "text3"
+  parent: "losePrompt"
+  inherit_alpha: true
+}
 layers {
   name: "bottom"
 }

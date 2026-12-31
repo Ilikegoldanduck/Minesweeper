@@ -31,6 +31,7 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("started") then
+		gui.set_visible(gui.get_node("text1"), true)
 		run = true
 	elseif message_id == hash("ended") then
 		gui.set_text(gui.get_node("text"), 999)
@@ -39,6 +40,10 @@ function on_message(self, message_id, message, sender)
 		run = false
 	elseif message_id == hash("update") then
 		gui.set_text(gui.get_node("text"), message[1] + handler.returnError())
+	elseif message_id == hash("winPrompt") then
+		gui.set_enabled(gui.get_node("winPrompt"), message[1])
+	elseif message_id == hash("losePrompt") then
+		gui.set_enabled(gui.get_node("losePrompt"), message[1])
 	end
 end
 
