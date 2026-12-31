@@ -46,7 +46,7 @@ function on_message(self, message_id, message, sender)
 		local ttemp = handler.returnModifiers()
 		gui.set_text(gui.get_node("text6"), "Map Size:\nWidth: " .. temptemp[1] .. " Tiles\nHeight: " .. temptemp[2] .. " Tiles\n\nRegular Mine\nDensity: " .. 100 * temp[1] .. "%\nNegative Mine\nDensity: " .. 100 * temp[2] .. "%\nDouble Mine\nDensity: " .. 100 * temp[3] .. "%\nTimer: " .. handler.returnTimer() .. "s\n\nTimer Display:\n" .. ttemp[1] .. "\nFlagging:\n" .. ttemp[2] .. "\nMine Counter\nError: " .. handler.hasError())
 		gui.animate(gui.get_node("side"), "position.x", 128, gui.EASING_LINEAR, .5, 0)
-	elseif message_id == hash("ended") then
+	elseif message_id == hash("ended") then 
 		gui.set_text(gui.get_node("text"), 999)
 		gui.set_text(gui.get_node("text1"), 99999)
 		timers = handler.returnTimer()

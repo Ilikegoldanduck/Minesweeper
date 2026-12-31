@@ -97,6 +97,7 @@ function endGame(version) --Broken right now
 			msg.post("/camera#gamePage", "losePrompt", {false})
 		end)
 	elseif version == 2 then
+		msg.post("/camera#gamePage", "ended")
 		msg.post("/camera#gamePage", "winPrompt", {true})
 		timer.delay(1, false, function()
 			msg.post("/camera#gamePage", "winPrompt", {false})

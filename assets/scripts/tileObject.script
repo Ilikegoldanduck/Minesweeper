@@ -11,6 +11,16 @@ function init(self)
 		sprite.play_flipbook("#sprite", "allTiles", nil, {offset = (self.tile - 1) / handler.getMaxAnims()})
 	else
 		sprite.play_flipbook("#sprite", "unchecked")
+		local temp = handler.getCurrMine(self.x, self.y)
+		if temp ~= 0 then
+			if temp == 1 then
+				sprite.play_flipbook("#sprite", "normalMine")
+			elseif temp == 2 then
+				sprite.play_flipbook("#sprite", "doubleMine")
+			elseif temp == -1 then
+				sprite.play_flipbook("#sprite", "negativeMine")
+			end
+		end
 	end
 end
 
