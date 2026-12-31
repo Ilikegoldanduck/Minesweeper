@@ -8,11 +8,14 @@ local minesClicked = 0
 
 local boardSize = {}
 
+local curr00 = {0, 0}
+
 local gameComplete = true
 
 --reminder to self: change this to use tilemaps instead because it's faster in the long run T^T 
 
 function createBoard()
+	curr00 = {0, 0}
 	go.set_position(vmath.vector3(), "/gameHandler")
 	for i = 1, 10 do
 		for j = 1, 10 do
@@ -58,6 +61,7 @@ function endGame(version) --Broken right now
 	if version == 1 then
 		handler.reset()
 		msg.post("main:/go", "load_proxy", {"home"})
+	elseif version == 2 then
 	end
 	gameComplete = true
 	local camPos = go.get_position("/gameHandler")
@@ -76,7 +80,7 @@ function endGame(version) --Broken right now
 			local temp = factory.create("#tileFact", vmath.vector3((i - .5) * handler.getTileSize(), (j - .5) * handler.getTileSize(), 0), nil, {x = x + i, y = y + j, tile = tilemap.get_tile("/tilemap#tiles", "layer1", x + i, y + j)}, 1 * (handler.getTileSize() / 16))
 			tilemap.set_tile("/tilemap#tiles", "layer1", x + i, y + j, 0)
 			table.insert(boardTable, temp)
-		end 
+		end
 	end
 
 	timer.delay(.01, true, function(self, handle)
@@ -106,7 +110,7 @@ end
 function flagTile(x, y, isFlag)
 	local mod = selectedFlag
 	if selectedFlag == 3 then
-		mod = -1
+		mod = -1 
 	end
 	if isFlag then
 		tilemap.set_tile("/tilemap#tiles", "layer1", x, y, selectedFlag + 1)
@@ -150,6 +154,28 @@ function checkMine(x, y)
 	end
 end
 
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	timer.delay(.75, true, function()
+		go.set_position(vmath.vector3(0, 290, 0.5), "/arrown")
+		go.set_position(vmath.vector3(290, 0, 0.5), "/arrowe")
+		go.set_position(vmath.vector3(0, -290, 0.5), "/arrows")
+		go.set_position(vmath.vector3(-290, 0, 0.5), "/arroww")
+		timer.delay(.25, false, function()
+			go.set_position(vmath.vector3(0, 280, 0.5), "/arrown")
+			go.set_position(vmath.vector3(280, 0, 0.5), "/arrowe")
+			go.set_position(vmath.vector3(0, -280, 0.5), "/arrows")
+			go.set_position(vmath.vector3(-280, 0, 0.5), "/arroww")
+		end)
+		timer.delay(.5, false, function()
+			go.set_position(vmath.vector3(0, 285, 0.5), "/arrown")
+			go.set_position(vmath.vector3(285, 0, 0.5), "/arrowe")
+			go.set_position(vmath.vector3(0, -285, 0.5), "/arrows")
+			go.set_position(vmath.vector3(-285, 0, 0.5), "/arroww")
+		end)
+	end)
+end
+
 function final(self)
 	-- Add finalization code here
 	-- Learn more: https://defold.com/manuals/script/
@@ -183,7 +209,6 @@ function on_message(self, message_id, message, sender)
 		endGame()
 	elseif message_id == hash("startGame") then
 		createBoard()
-		msg.post(".", "acquire_input_focus")
 		local size = handler.getSize()
 		local Tsize = handler.getTileSize()
 		go.set_position(vmath.vector3(320, 320, 0), "/camera")
@@ -198,6 +223,7 @@ function checkDirections(action_id)
 		y = math.floor(gpos.y / handler.getTileSize())
 		if y ~= - boardSize[2] + 10 then
 			go.set_position(gpos - movement[1], "/gameHandler")
+			
 		end
 	elseif action_id == hash("down") then
 		if gpos.y ~= 0 then

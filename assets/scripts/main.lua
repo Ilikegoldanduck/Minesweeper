@@ -17,6 +17,9 @@ local calculatedError = 0
 
 local now = os.date("*t")
 
+local health = 3
+local maxHealth = 3
+
 --Mine percent
 -- 1, -1, 2, -2 etc...
 local minePercent = {0, .01, 0}
@@ -32,6 +35,7 @@ function main.reset()
     minePercent = {.15, 0, 0}
     x, y = 10, 10
     timer = 300
+    health = maxHealth
 end
 
 function main.generateBoard()
@@ -111,7 +115,7 @@ function main.removeSurrounding(w, h)
             board[width][height] = table.remove(mines)
         end
     end
-end
+end 
 
 function main.getMineList(w, h)
     local temp = 0
@@ -127,7 +131,7 @@ function main.getMineList(w, h)
         end
     end
     return {temp, hasNegative}
-end
+end 
 
 function main.getnonMines()
     return nonMines

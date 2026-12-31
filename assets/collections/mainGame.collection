@@ -17,6 +17,10 @@ embedded_instances {
 }
 embedded_instances {
   id: "camera"
+  children: "arrowe"
+  children: "arrown"
+  children: "arrows"
+  children: "arroww"
   data: "components {\n"
   "  id: \"gamePage\"\n"
   "  component: \"/assets/gui/gamePage.gui\"\n"
@@ -47,5 +51,121 @@ embedded_instances {
   scale3 {
     x: 4.0
     y: 4.0
+  }
+}
+embedded_instances {
+  id: "arrowe"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"arrows\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/imgbin/random.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  scale {\n"
+  "    x: 4.0\n"
+  "    y: 4.0\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    x: 280.0
+    z: 0.5
+  }
+  rotation {
+    z: -0.70710677
+    w: 0.70710677
+  }
+}
+embedded_instances {
+  id: "arroww"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"arrows\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 16.0\\n"
+  "  y: 10.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/imgbin/random.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  scale {\n"
+  "    x: 4.0\n"
+  "    y: 4.0\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    x: -280.0
+    z: 0.5
+  }
+  rotation {
+    z: 0.70710677
+    w: 0.70710677
+  }
+}
+embedded_instances {
+  id: "arrown"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"arrows\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 16.0\\n"
+  "  y: 10.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/imgbin/random.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  scale {\n"
+  "    x: 4.0\n"
+  "    y: 4.0\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    y: 280.0
+    z: 0.5
+  }
+}
+embedded_instances {
+  id: "arrows"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"arrows\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 16.0\\n"
+  "  y: 10.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/imgbin/random.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  scale {\n"
+  "    x: 4.0\n"
+  "    y: 4.0\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    y: -280.0
+    z: 0.5
+  }
+  rotation {
+    z: 1.0
+    w: 6.123234E-17
   }
 }
