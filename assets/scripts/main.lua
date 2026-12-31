@@ -298,4 +298,19 @@ function main.returnTimer()
     return timers
 end
 
+function main.returnModifiers()
+    local temp = {}
+    if timerDisable then
+        temp[1] = "Disabled"
+    else
+        temp[1] = "Enabled"
+    end
+    if flagDisable then
+        temp[2] = "Disabled"
+    else
+        temp[2] = "Enabled"
+    end
+    return temp
+end
+
 return main
