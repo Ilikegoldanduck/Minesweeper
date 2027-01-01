@@ -81,7 +81,7 @@ nodes {
 nodes {
   position {
     x: 320.0
-    y: 160.0
+    y: 240.0
   }
   scale {
     x: 2.0
@@ -133,6 +133,42 @@ nodes {
   parent: "something idk"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 320.0
+    y: 100.0
+  }
+  size {
+    x: 250.0
+    y: 80.0
+  }
+  color {
+    x: 0.2
+    y: 0.2
+    z: 0.2
+  }
+  type: TYPE_BOX
+  id: "playButton1"
+  parent: "something idk"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "UPGRADE"
+  font: "pixel"
+  id: "text2"
+  parent: "playButton1"
+  inherit_alpha: true
 }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT

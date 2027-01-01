@@ -12,7 +12,7 @@ local mineSize = 64 --in Pixels
 
 local flagDisable = false
 local flagDisappear = false
-local timerDisable = false
+local timerDisable = true
 local secondLife = true
 local error = 0
 local calculatedError = 0
