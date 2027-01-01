@@ -3,8 +3,6 @@ local cards = {}
 local inSelection = false
 local handler = require("assets.scripts.main")
 
-function 
-
 function init(self)
 	msg.post(".", "acquire_input_focus")
 end

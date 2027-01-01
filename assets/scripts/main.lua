@@ -11,7 +11,7 @@ local timers = 300
 local mineSize = 64 --in Pixels
 
 local flagDisable = false
-local flagDisappear = false
+local flagDisappear = true
 local timerDisable = false
 local error = 0
 local calculatedError = 0
@@ -28,6 +28,7 @@ function main.reset()
     error = 0
     flagDisable = false
     timerDisable = false
+    flagDisappear = false
     minePercent = {.15, 0, 0}
     x, y = 10, 10
     timers = 300
@@ -342,6 +343,10 @@ end
 
 function main.returnFlagDisable()
     return flagDisable
+end
+
+function main.returnFlagDisappear()
+    return flagDisappear
 end
 
 function main.returnError()
