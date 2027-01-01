@@ -369,7 +369,7 @@ function main.returnModifiers()
     else
         temp[2] = "Enabled"
     end
-    if flagDisappear or not flagDisable then
+    if flagDisappear and not flagDisable then
         temp[3] = "Enabled"
     else
         temp[3] = "Disabled"
