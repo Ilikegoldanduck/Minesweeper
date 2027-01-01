@@ -11,7 +11,7 @@ local timers = 300
 local mineSize = 64 --in Pixels
 
 local flagDisable = false
-local flagDisappear = true
+local flagDisappear = false
 local timerDisable = false
 local error = 0
 local calculatedError = 0
@@ -368,6 +368,11 @@ function main.returnModifiers()
         temp[2] = "Disabled"
     else
         temp[2] = "Enabled"
+    end
+    if flagDisappear or not flagDisable then
+        temp[3] = "Enabled"
+    else
+        temp[3] = "Disabled"
     end
     return temp
 end
