@@ -13,12 +13,13 @@ local mineSize = 64 --in Pixels
 local flagDisable = false
 local flagDisappear = false
 local timerDisable = false
+local secondLife = true
 local error = 0
 local calculatedError = 0
 
 --Mine percent
 -- 1, -1, 2, -2 etc...
-local minePercent = {.15, 0, 0}
+local minePercent = {.01, 0, 0}
 
 local function checkSurrounding(w, h, i, j)
     return w <= i + 1 and w >= i - 1 and h <= j + 1 and h >= j - 1
@@ -258,6 +259,10 @@ function main.returnCard(num)
     table.insert(cardInventory, num)
 end
 
+function main.returnMaxCards()
+    return maxCards
+end
+
 function main.getCardsAvail()
     return #cardInventory
 end
@@ -373,6 +378,11 @@ function main.returnModifiers()
         temp[3] = "Enabled"
     else
         temp[3] = "Disabled"
+    end
+    if secondLife then
+
+    else
+
     end
     return temp
 end
