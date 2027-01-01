@@ -65,10 +65,10 @@ function on_input(self, action_id, action)
 				handler.select(cards[i])
 				table.remove(cards, i)
 				if cards[2] then
-					hanlder.returnCard(cards[1])
-					hanlder.returnCard(cards[2])
+					handler.returnCard(cards[1])
+					handler.returnCard(cards[2])
 				elseif cards[1] then
-					hanlder.returnCard(cards[1])
+					handler.returnCard(cards[1])
 				end
 				go.animate("/card1", "position.y", go.PLAYBACK_ONCE_FORWARD, 0, go.EASING_LINEAR, .5)
 				timer.delay(.025, false, function()
