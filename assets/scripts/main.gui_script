@@ -51,6 +51,12 @@ function on_message(self, message_id, message, sender)
 		gui.set_text(gui.get_node("text1"), 99999)
 		timers = handler.returnTimer()
 		run = false
+	elseif message_id == hash("updateLife") then
+		if message[1] then
+			gui.play_flipbook(gui.get_node("top"), "topv1")
+		else
+			gui.play_flipbook(gui.get_node("top"), "topv3")
+		end
 	elseif message_id == hash("update") then
 		gui.set_text(gui.get_node("text"), message[1] + handler.returnError())
 	elseif message_id == hash("winPrompt") then

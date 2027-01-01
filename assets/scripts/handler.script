@@ -6,6 +6,8 @@ local selectedFlag = 1
 local flagsPlaced = 0
 local minesClicked = 0
 
+local hasLife = true
+
 local boardSize = {}
 
 local curr00 = {0, 0}
@@ -46,6 +48,8 @@ function arrowCheck()
 end
 
 function createBoard()
+	msg.post("/camera#gamePage", "updateLife", {true})
+	hasLife = true
 	curr00 = {0, 0}
 	go.set_position(vmath.vector3(), "/gameHandler")
 	for i = 1, 10 do
@@ -179,7 +183,12 @@ function checkMine(x, y)
 			elseif currMine == 2 then
 				tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 6)
 			end
-			endGame(1)
+			if hasLife then
+				hasLife = false
+				msg.post("/camera#gamePage", "updateLife", {false})
+			else
+				endGame(1)
+			end
 			return
 		elseif thing[2] and thing[1] >= 0 then
 			tilemap.set_tile("/tilemap#tiles", "layer1", x, y, handler.convert(thing[1] .. "?"))
