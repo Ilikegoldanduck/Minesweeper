@@ -12,7 +12,7 @@ local mineSize = 64 --in Pixels
 
 local flagDisable = false
 local flagDisappear = false
-local timerDisable = true
+local timerDisable = false
 local secondLife = true
 local error = 0
 local calculatedError = 0
@@ -277,6 +277,7 @@ end
 
 function main.select(i)
     --Huge if table just because I can heh
+    pprint(i)
     if i == 1 then
         x = x + 3
         y = y + 3

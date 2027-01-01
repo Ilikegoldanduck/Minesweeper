@@ -178,14 +178,19 @@ function checkMine(x, y)
 			local currMine = handler.getCurrMine(x, y)
 			if currMine == -1 then
 				tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 7)
+				flagsPlaced = flagsPlaced + 1
 			elseif currMine == 1 then
 				tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 5)
+				flagsPlaced = flagsPlaced - 1
 			elseif currMine == 2 then
 				tilemap.set_tile("/tilemap#tiles", "layer1", x, y, 6)
+				flagsPlaced = flagsPlaced - 2
 			end
 			if hasLife then
 				hasLife = false
 				msg.post("/camera#gamePage", "updateLife", {false})
+
+				msg.post("/camera#gamePage", "update", {handler.getMineCount() - flagsPlaced})
 			else
 				endGame(1)
 			end

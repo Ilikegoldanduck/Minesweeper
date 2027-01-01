@@ -149,7 +149,7 @@ nodes {
     z: 0.2
   }
   type: TYPE_BOX
-  id: "playButton1"
+  id: "upgradeButton"
   parent: "something idk"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
@@ -167,7 +167,7 @@ nodes {
   text: "UPGRADE"
   font: "pixel"
   id: "text2"
-  parent: "playButton1"
+  parent: "upgradeButton"
   inherit_alpha: true
 }
 material: "/builtins/materials/gui.material"
