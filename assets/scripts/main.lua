@@ -17,6 +17,8 @@ local secondLife = true
 local error = 0
 local calculatedError = 0
 
+local settings = require("assets.scripts.settings")
+
 --Mine percent
 -- 1, -1, 2, -2 etc...
 local minePercent = {.15, 0, 0}
@@ -37,6 +39,7 @@ function main.reset()
 end
 
 function main.generateBoard()
+    secondLife = settings.getSecondLife()
     local now = os.date("*t")
     mineCount = 0
     math.randomseed((now.sec + 1) * (now.min + 1) * (now.hour + 1))
@@ -277,7 +280,6 @@ end
 
 function main.select(i)
     --Huge if table just because I can heh
-    pprint(i)
     if i == 1 then
         x = x + 3
         y = y + 3
@@ -381,9 +383,9 @@ function main.returnModifiers()
         temp[3] = "Disabled"
     end
     if secondLife then
-
+        temp[4] = "Enabled"
     else
-
+        temp[4] = "Disabled"
     end
     return temp
 end
