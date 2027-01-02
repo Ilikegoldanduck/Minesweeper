@@ -309,11 +309,38 @@ nodes {
     z: 0.0
   }
   type: TYPE_BOX
-  texture: "checkbox/unchecked"
+  texture: "checkbox/checked"
   id: "secondLife"
   parent: "somethingsomething"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 650.0
+    y: 639.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 110.0
+    y: 25.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "<- Back"
+  font: "pixel"
+  id: "text5"
+  pivot: PIVOT_NW
+  parent: "somethingsomething"
+  inherit_alpha: true
+  text_leading: 0.5
 }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT

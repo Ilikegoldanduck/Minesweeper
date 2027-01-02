@@ -14,6 +14,8 @@ local curr00 = {0, 0}
 
 local gameComplete = true
 
+local settings = require("assets.scripts.settings")
+
 --reminder to self: change this to use tilemaps instead because it's faster in the long run T^T 
 
 
@@ -49,7 +51,7 @@ end
 
 function createBoard()
 	msg.post("/camera#gamePage", "updateLife", {true})
-	hasLife = true
+	hasLife = settings.getSecondLife()
 	curr00 = {0, 0}
 	go.set_position(vmath.vector3(), "/gameHandler")
 	for i = 1, 10 do
