@@ -53,15 +53,19 @@ function on_input(self, action_id, action)
 	if action_id == hash("check") and action.pressed and inSettings then
 		if gui.pick_node(gui.get_node("mobileMode"), action.x, action.y) then
 			if settings.getMobile() then
-
+				settings.setMobile(false)
+				gui.play_flipbook(gui.get_node("mobileMode"), "unchecked")
 			else
-
+				settings.setMobile(false)
+				gui.play_flipbook(gui.get_node("mobileMode"), "checked")
 			end
 		elseif gui.pick_node(gui.get_node("boardRadius"), action.x, action.y) then
 			if settings.getBoardRadius() then
-
+				settings.setBoardRadius(false)
+				gui.play_flipbook(gui.get_node("boardRadius"), "unchecked")
 			else
-
+				settings.setBoardRadius(true)
+				gui.play_flipbook(gui.get_node("boardRadius"), "checked")
 			end
 		elseif gui.pick_node(gui.get_node("secondLife"), action.x, action.y) then
 			if settings.getSecondLife() then
